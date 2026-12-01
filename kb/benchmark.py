@@ -185,7 +185,20 @@ def report() -> str:
         lines.append(f"| {s} | {_fmt(_mean(r['score'] for r in rs), True)} | {_fmt(_mean(r['recall'] for r in rs), True)} "
                      f"| {_fmt(_mean(max(r['latency_s'], r['llm_seconds']) for r in rs))} | {_fmt(_mean(r['calls'] for r in rs), nd=1)} "
                      f"| {_fmt(_mean(r['input_tokens'] for r in rs), nd=0)} / {_fmt(_mean(r['output_tokens'] for r in rs), nd=0)} "
-                     f"| {_fmt(_mean(r['cost_usd'] for r in rs), nd=4)} | {sum(bool(r['error']) for r in rs)} |")
+                     f"| {_fmt(_mean(r['cost_usd'] for r in rs), nd=8)} | {sum(bool(r['error']) for r in rs)} |")
+    pricing_path = config.OUT / "pricing.json"
+    if pricing_path.exists():
+        pricing = json.loads(pricing_path.read_text(encoding="utf-8"))
+        lines += ["", "## Published-price estimate", "",
+                  f"Source: [{pricing['model']}]({pricing['source']}) ({pricing['checked_date']}). "
+                  f"VND per 1M tokens: input 405; output 1620; cache read 162. "
+                  f"USD conversion: {pricing['vnd_per_usd']} VND/USD ([Vietcombank]({pricing['fx_source']})).",
+                  "", pricing['estimation_basis'], "",
+                  f"Learner-reported total paid for the overall run: USD {pricing['user_reported_total_paid_usd']:.2f}. "
+                  "This total is separate from the successful-call estimates below; no equal allocation or forced reconciliation.", "",
+                  "| system | estimated VND / query | estimated USD / query |", "|---|---:|---:|"]
+        for s in order:
+            lines.append(f"| {s} | {_fmt(_mean(r.get('cost_vnd') for r in by_sys[s]), nd=6)} | {_fmt(_mean(r['cost_usd'] for r in by_sys[s]), nd=8)} |")
     lines += ["", "## Accuracy by question type", "", "| type | " + " | ".join(order) + " |",
               "|---|" + "---|" * len(order)]
     for t in types:
@@ -199,13 +212,13 @@ def report() -> str:
                   "|---|---|---|---|---|"]
         for name, c in costs.items():
             lines.append(f"| {name} | {c.get('calls')} | {c.get('input_tokens')} / {c.get('output_tokens')} "
-                         f"| {c.get('llm_seconds')} | {c.get('cost_usd')} |")
+                         f"| {c.get('llm_seconds')} | {_fmt(c.get('cost_usd'), nd=8)} |")
     lines += ["", "## Per-question scores", "", "| id | type | " + " | ".join(order) + " |", "|---|---|" + "---|" * len(order)]
     for qid in sorted({r["id"] for r in latest.values()}):
         typ = next(r["type"] for r in latest.values() if r["id"] == qid)
         lines.append(f"| {qid} | {typ} | " + " | ".join(_fmt(latest.get((s, qid), {}).get("score"), nd=1) for s in order) + " |")
-    lines += ["", "Prices come from PRICE_* in .env at run time (placeholders unless you set them); "
-              "indexing cost is priced when the index is built. "
+    lines += ["", "Prices are recorded per row; post-hoc repriced rows preserve original values in price_at_run/cost_usd_at_run. "
+              "See out/pricing.json for published rates, FX and estimation limitations. "
               "Latency = max(wall time, recorded LLM time): cache hits replay the original call latency."]
     text = "\n".join(lines) + "\n"
     REPORT.write_text(text, encoding="utf-8")

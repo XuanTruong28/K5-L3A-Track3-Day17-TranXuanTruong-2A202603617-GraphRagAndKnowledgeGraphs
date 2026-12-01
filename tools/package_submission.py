@@ -23,7 +23,7 @@ def main():
                     or name.startswith("requirements"))):
             paths.add(name)
     for name in ("benchmark.md", "index_costs.json", "REPORT.pdf", "extensions_eval.json",
-                 "community_index.json", "global_community_reports.json", "global_llm_eval.json"):
+                 "community_index.json", "global_community_reports.json", "global_llm_eval.json", "pricing.json"):
         if (root / "out" / name).exists():
             paths.add("out/" + name)
     secrets = [v.encode() for v in (os.getenv("API_KEY"), os.getenv("OPENAI_API_KEY")) if v and len(v) > 8]

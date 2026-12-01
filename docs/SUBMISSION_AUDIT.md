@@ -13,7 +13,7 @@ Client date: 2026-12-01. This is an evidence checklist, not a grade awarded by t
 | Part 5, 15 points | 1,272 nodes / 4,491 edges; type/layer counts; 1,009 candidates, 2 rejected; three useful triples and one lost version constraint | Verified |
 | Part 6, 10 points | Seed/BFS/hub tests; cited textualization; q11 default/no-cutoff graph sizes and actual answer comparison | Verified |
 | Part 7, 20 points | Six systems x 25 latest valid results, per-type analysis, recall counterexamples, no finite token-cost break-even, five source checks | Verified; learner explicitly confirmed checking and approving the five cases on 2026-12-01 |
-| Code/test quality, 5 points | 20 original tests; separate offline integration; no protected-file changes or hard-coded retrieval answers | Verified locally; clean commit/publication pending |
+| Code/test quality, 5 points | 20 original tests; separate offline integration; no protected-file changes or hard-coded retrieval answers | Verified; original submission published, pricing update verified separately |
 | Graph improvement bonus | On the specified eight questions, flat 87.5%, graph/hybrid 75% | Not earned; do not claim it |
 | Community-summary bonus | Eight Louvain communities, 110 pages; LLM reports and rated map-reduce; real aggregation q07=0.5, q21=1.0, recall 100%, no errors | Implementation and measurement verified; final +5 awarded by coach |
 
@@ -28,7 +28,7 @@ The new global variant implements single-level LLM community reports and map-red
 - New tools, requirements-report.txt and this documentation make the extra verification reproducible.
 - out/REPORT.pdf: locally rendered copy for layout review, verified at three A4 pages.
 
-USD prices remain unverified placeholders. Zero values in generated results are not a claim that the API was free. Token-cost comparisons show that wiki and graph both use more input and output tokens per query than flat, so their measured configuration cannot pay back a positive indexing cost through token savings at fixed nonnegative prices.
+Provider prices are now verified from the exact Vilao/Chipu route: 405 input, 1620 output, 162 cache-read VND/1M. USD uses a documented 26170 VND/USD reporting conversion. Saved tokens have been repriced offline; original zero run-time values remain in *_at_run fields. Input is conservatively treated as uncached because cache-hit counts were not saved. The learner reports USD 0.30 paid overall, separately from per-system estimates. See PRICING.md. Wiki/graph have negative per-query token savings and no finite break-even under this uncached model.
 
 ## Outstanding submission conditions
 
@@ -44,7 +44,7 @@ USD prices remain unverified placeholders. Zero values in generated results are 
 
 2. **Learner confirmation - completed:** Trần Xuân Trường explicitly confirmed checking and approving the five cases on 2026-12-01: q01=1, q09=1, q11=0.5, q18=0.5, q24=1. Preliminary source notes were prepared with assistant support; the learner's approval is separately recorded in out/manual_review.json. Agreement with the judge is 5/5. No coach grade has been claimed.
 
-3. **Commit/push:** current implementation and report are local changes. No commit, push, visibility change or collaborator invitation was performed. Check the final coach-facing URL after publishing to the personal origin.
+3. **Commit/push - completed:** the submission was published to the public personal origin on 2026-12-01, initially in commit 38c96e7. Pricing updates follow in a separate commit. No repository visibility change or collaborator invitation was performed. The repository name remains the learner's decision.
 
 ## Concrete commands when ready to submit
 

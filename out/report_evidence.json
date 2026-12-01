@@ -8,6 +8,8 @@
       "calls": 1,
       "input_tokens": 69.56,
       "output_tokens": 976.84,
+      "estimated_cost_vnd_per_question": 1.6106526,
+      "estimated_cost_usd_per_question": 6.154576236e-05,
       "accuracy_by_type": {
         "aggregation": 0.25,
         "conflict": 0.0,
@@ -24,6 +26,8 @@
       "calls": 1,
       "input_tokens": 1048.04,
       "output_tokens": 202.32,
+      "estimated_cost_vnd_per_question": 0.7522146000000001,
+      "estimated_cost_usd_per_question": 2.87433932e-05,
       "accuracy_by_type": {
         "aggregation": 0.75,
         "conflict": 0.5,
@@ -43,6 +47,8 @@
       "calls": 2.48,
       "input_tokens": 2583.28,
       "output_tokens": 462.4,
+      "estimated_cost_vnd_per_question": 1.7953164,
+      "estimated_cost_usd_per_question": 6.86020788e-05,
       "accuracy_by_type": {
         "aggregation": 1.0,
         "conflict": 0.5,
@@ -59,6 +65,8 @@
       "calls": 1,
       "input_tokens": 2337.32,
       "output_tokens": 225.04,
+      "estimated_cost_vnd_per_question": 1.3111794,
+      "estimated_cost_usd_per_question": 5.010238436e-05,
       "accuracy_by_type": {
         "aggregation": 1.0,
         "conflict": 1.0,
@@ -79,6 +87,8 @@
       "calls": 1,
       "input_tokens": 2788.44,
       "output_tokens": 209.2,
+      "estimated_cost_vnd_per_question": 1.4682222,
+      "estimated_cost_usd_per_question": 5.610325556e-05,
       "accuracy_by_type": {
         "aggregation": 1.0,
         "conflict": 0.5,
@@ -103,6 +113,8 @@
       "calls": 1,
       "input_tokens": 2828.44,
       "output_tokens": 218.56,
+      "estimated_cost_vnd_per_question": 1.4995854,
+      "estimated_cost_usd_per_question": 5.730169668e-05,
       "accuracy_by_type": {
         "aggregation": 1.0,
         "conflict": 0.5,
@@ -122,7 +134,7 @@
       ]
     }
   },
-  "price_status": "PRICE_* estimates require verification against gateway billing",
+  "price_status": "published-rate estimates; source/FX/limits in out/pricing.json; total paid USD 0.30 is learner-reported",
   "paired_bootstrap_vs_flat": {
     "closed_book": {
       "difference": -0.52,
@@ -180,9 +192,15 @@
       "input_tokens": 219884,
       "output_tokens": 320062,
       "llm_seconds": 2726.5,
-      "cost_usd": 0.0,
+      "cost_usd": 0.02321564616,
       "workers": 4,
-      "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json",
+      "cost_usd_at_run": 0.0,
+      "cost_vnd": 607.55346,
+      "price_usd_per_1m": [
+        0.015475735575085976,
+        0.061902942300343905
+      ]
     },
     "graph": {
       "nodes": 1272,
@@ -222,9 +240,15 @@
       "input_tokens": 143312,
       "output_tokens": 406092,
       "llm_seconds": 3148.6,
-      "cost_usd": 0.0,
+      "cost_usd": 0.027356148261,
       "workers": 4,
-      "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json",
+      "cost_usd_at_run": 0.0,
+      "cost_vnd": 715.9104,
+      "price_usd_per_1m": [
+        0.015475735575085976,
+        0.061902942300343905
+      ]
     }
   },
   "triple_validation": {

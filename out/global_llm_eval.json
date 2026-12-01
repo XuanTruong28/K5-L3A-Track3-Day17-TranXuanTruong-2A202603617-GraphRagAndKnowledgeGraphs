@@ -1,7 +1,7 @@
 {
   "model": "chib/deepseek-v4.1-flash",
   "method": "LLM community reports + rated map-reduce",
-  "baseline_sha256": "e02085c104705558a2973522714dbfbaeebf7c4304eea0f296b718cfa38e5fc4",
+  "baseline_sha256": "f945e4b0c91ec184f4a0781419c3b3a7dc4b0528c75631211d091872345d5be3",
   "rows": [
     {
       "id": "q07",
@@ -20,15 +20,15 @@
       "calls": 9,
       "input_tokens": 17022,
       "output_tokens": 1849,
-      "cost_usd": 0.0,
+      "cost_usd": 0.000377886511,
       "price": {
         "strong": [
-          0.0,
-          0.0
+          0.015475735575085976,
+          0.061902942300343905
         ],
         "fast": [
-          0.0,
-          0.0
+          0.015475735575085976,
+          0.061902942300343905
         ]
       },
       "steps": null,
@@ -108,7 +108,20 @@
         }
       ],
       "communities": 8,
-      "invalid_map_responses": 0
+      "invalid_map_responses": 0,
+      "cost_usd_at_run": 0.0,
+      "price_at_run": {
+        "strong": [
+          0.0,
+          0.0
+        ],
+        "fast": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost_vnd": 9.88929,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "id": "q21",
@@ -127,15 +140,15 @@
       "calls": 9,
       "input_tokens": 15023,
       "output_tokens": 1265,
-      "cost_usd": 0.0,
+      "cost_usd": 0.000310799198,
       "price": {
         "strong": [
-          0.0,
-          0.0
+          0.015475735575085976,
+          0.061902942300343905
         ],
         "fast": [
-          0.0,
-          0.0
+          0.015475735575085976,
+          0.061902942300343905
         ]
       },
       "steps": null,
@@ -194,7 +207,20 @@
         }
       ],
       "communities": 8,
-      "invalid_map_responses": 0
+      "invalid_map_responses": 0,
+      "cost_usd_at_run": 0.0,
+      "price_at_run": {
+        "strong": [
+          0.0,
+          0.0
+        ],
+        "fast": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost_vnd": 8.133615,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     }
   ],
   "index_usage": [
@@ -202,51 +228,85 @@
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 14600,
-      "output_tokens": 7115
+      "output_tokens": 7115,
+      "cost_usd_at_run": null,
+      "cost_vnd": 17.4393,
+      "cost_usd": 0.000666385174,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 7213,
-      "output_tokens": 11608
+      "output_tokens": 11608,
+      "cost_usd_at_run": null,
+      "cost_vnd": 21.726225,
+      "cost_usd": 0.000830195835,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 6680,
-      "output_tokens": 11427
+      "output_tokens": 11427,
+      "cost_usd_at_run": null,
+      "cost_vnd": 21.21714,
+      "cost_usd": 0.000810742835,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 6361,
-      "output_tokens": 5283
+      "output_tokens": 5283,
+      "cost_usd_at_run": null,
+      "cost_vnd": 11.134665,
+      "cost_usd": 0.000425474398,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 2932,
-      "output_tokens": 8608
+      "output_tokens": 8608,
+      "cost_usd_at_run": null,
+      "cost_vnd": 15.13242,
+      "cost_usd": 0.000578235384,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 4369,
-      "output_tokens": 8096
+      "output_tokens": 8096,
+      "cost_usd_at_run": null,
+      "cost_vnd": 14.884965,
+      "cost_usd": 0.00056877971,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 2438,
-      "output_tokens": 9266
+      "output_tokens": 9266,
+      "cost_usd_at_run": null,
+      "cost_vnd": 15.99831,
+      "cost_usd": 0.000611322507,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     },
     {
       "calls": 1,
       "cached_calls": 0,
       "input_tokens": 945,
-      "output_tokens": 2584
+      "output_tokens": 2584,
+      "cost_usd_at_run": null,
+      "cost_vnd": 4.568805,
+      "cost_usd": 0.000174581773,
+      "price_status": "post-hoc published-rate estimate; see out/pricing.json"
     }
   ],
   "api_attempts_this_run": 28,
-  "baseline_unchanged": true
+  "baseline_unchanged": true,
+  "baseline_sha256_before_repricing": "e02085c104705558a2973522714dbfbaeebf7c4304eea0f296b718cfa38e5fc4",
+  "posthoc_repricing_only": true
 }

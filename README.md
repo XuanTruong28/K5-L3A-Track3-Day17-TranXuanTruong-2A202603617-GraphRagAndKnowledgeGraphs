@@ -295,8 +295,11 @@ không tạo benchmark thật. `tools.analyze_corpus` đo corpus và recall BM25
 1.272 node/4.491 cạnh và benchmark 150/150 kết quả, không còn lỗi hệ thống ở bản mới nhất.
 Accuracy: closed_book 42%, flat 94%, agentic 96%, wiki 90%, graph/hybrid 82%.
 `REPORT.md` tổng hợp số liệu thực tế và đối chiếu 5 đáp án; danh tính người đối chiếu
-được ghi trong `out/manual_review.md`. Đơn giá USD của gateway chưa xác minh,
-vì vậy `PRICE_*=0` là placeholder, không phải API miễn phí.
+được ghi trong `out/manual_review.md`. Đơn giá Vilao/Chipu: **405 input / 1.620 output /
+162 cache-read VNĐ mỗi triệu token**; USD quy đổi theo 26.170 VNĐ/USD.
+Đã tính lại chi phí từ token đã lưu; giá cũ giữ ở `*_at_run`, điểm/đáp án không đổi.
+Tổng thực trả học viên xác nhận **0,30 USD**, ghi riêng với ước tính từng hệ.
+Xem [nguồn giá, tỷ giá và giới hạn](docs/PRICING.md), `out/pricing.json`.
 Chỉ lưu key trong `.env`, không gửi key qua chat hoặc commit vào Git.
 
 Các lệnh kiểm tra/phân tích trên không gọi API thật. Để sinh lại bảng từ kết quả
@@ -314,7 +317,7 @@ hạn mức API bổ sung được duyệt. Đọc kết quả: `python -m tools
 
 Kiểm tra gói nộp mà không gọi API: `python -m tools.check_submission`.
 Lệnh báo riêng các điều kiện cần xác nhận như tên repo, kiểm tra tay của học viên
-và giá USD; nó không tự commit/push hoặc xác nhận điểm thay coach.
+và chứng cứ giá; nó không tự commit/push hoặc xác nhận điểm thay coach.
 
 Xuất báo cáo PDF local (cần Chrome/Edge và dependency tùy chọn):
 

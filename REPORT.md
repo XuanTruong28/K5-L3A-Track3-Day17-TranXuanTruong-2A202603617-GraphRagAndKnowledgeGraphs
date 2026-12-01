@@ -88,12 +88,12 @@ Cùng seed, 2 hop: cutoff cho **236 node / 521 cạnh / 9.084 ký tự context**
 
 | System | Accuracy | Recall | Latency (s) | Calls/q | Token vào/ra mỗi q | USD/q* | Errors |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| closed_book | 42% | 0% | 15,31 | 1,0 | 70 / 977 | N/A | 0 |
-| flat | 94% | 93% | 2,95 | 1,0 | 1.048 / 202 | N/A | 0 |
-| agentic | 96% | 92% | 6,59 | 2,5 | 2.583 / 462 | N/A | 0 |
-| wiki | 90% | 96% | 3,32 | 1,0 | 2.337 / 225 | N/A | 0 |
-| graph | 82% | 100% | 2,93 | 1,0 | 2.788 / 209 | N/A | 0 |
-| hybrid | 82% | 100% | 3,20 | 1,0 | 2.828 / 219 | N/A | 0 |
+| closed_book | 42% | 0% | 15,31 | 1,0 | 70 / 977 | 0,00006155 | 0 |
+| flat | 94% | 93% | 2,95 | 1,0 | 1.048 / 202 | 0,00002874 | 0 |
+| agentic | 96% | 92% | 6,59 | 2,5 | 2.583 / 462 | 0,00006860 | 0 |
+| wiki | 90% | 96% | 3,32 | 1,0 | 2.337 / 225 | 0,00005010 | 0 |
+| graph | 82% | 100% | 2,93 | 1,0 | 2.788 / 209 | 0,00005610 | 0 |
+| hybrid | 82% | 100% | 3,20 | 1,0 | 2.828 / 219 | 0,00005730 | 0 |
 
 | Loại câu | Kết quả nổi bật |
 |---|---|
@@ -108,14 +108,14 @@ Recall không giải thích hết accuracy: q11 graph recall 100% nhưng 0,5 đi
 
 **Chi phí index và hòa vốn**
 
-| Index | Calls | Input/output token | Tổng thời gian LLM (s) |
-|---|---:|---:|---:|
-| wiki | 133 | 219.884 / 320.062 | 2.726,5 |
-| graph | 110 | 143.312 / 406.092 | 3.148,6 |
+| Index | Calls | Input/output token | Thời gian LLM (s) | Ước tính VNĐ |
+|---|---:|---:|---:|---:|
+| wiki | 133 | 219.884 / 320.062 | 2.726,5 | 607,55346 |
+| graph | 110 | 143.312 / 406.092 | 3.148,6 | 715,91040 |
 
-PRICE_* bằng 0 là **placeholder**, API thực tế có phí. Chưa xác minh đơn giá tuyến chib nên USD/câu và tổng hóa đơn chưa xác định; không diễn giải cột 0 trong file tự sinh là miễn phí. Calls là logical calls, không phải toàn bộ request/retry bị tính tiền.
+Giá [Vilao/Chipu](https://vilao.ai/model/chib/deepseek-v4.1-flash) ngày 01/12/2026: **405 input / 1.620 output / 162 cache-read VNĐ mỗi triệu token**. Cột USD ước tính hậu kỳ dùng **26.170 VNĐ/USD** ([Vietcombank](https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx)). Chưa lưu token cache-hit nên tính input thường; không gồm judge/retry/probe. **Tổng thực trả tôi xác nhận: 0,30 USD**, ghi riêng với ước tính. Giá 0 lúc chạy được giữ ở `*_at_run`; điểm/token không đổi. [Chi tiết](docs/PRICING.md).
 
-Với D = cost_flat − cost_system > 0, N = ceil(cost_index/D). Wiki tốn thêm **1.289,28 input + 22,72 output token/câu**; graph thêm **1.740,40 + 6,88**. Cả input/output đều tăng và index có chi phí dương, nên **không có điểm hòa vốn hữu hạn theo mô hình chi phí token cố định của lab**, với giá token không âm và không đồng thời bằng 0.
+Với D = cost_flat − cost_system > 0, N = ceil(cost_index/D). Wiki thêm **1.289,28 input + 22,72 output token/câu**; graph thêm **1.740,40 + 6,88**. Theo giá trên, D của wiki **−0,558964 VNĐ/câu**, graph **−0,716008**; index có chi phí dương nên **không có hòa vốn hữu hạn theo mô hình token không cache của lab**. Cache phía nhà cung cấp có thể đổi kết luận nếu đo riêng.
 
 **Đối chiếu 5 đáp án với nguồn**
 
@@ -135,7 +135,7 @@ Kết quả kiểm tra tay đồng ý **5/5** với judge; năm trường hợp 
 
 Paired bootstrap 1.000 lần trên 25 question id, seed 17: chênh accuracy so với flat là agentic **+2 điểm % [0; +6]**; wiki **−4 [−16; +6]**; graph/hybrid **−12 [−24; 0]**. Các khoảng chứa/chạm 0, chưa đủ bằng chứng kết luận ưu thế chắc chắn. Agentic chỉ hơn flat ở q07.
 
-Mẫu chỉ có 25 câu, một bộ kết quả sau phục hồi lỗi API, 1 câu conflict và 2 câu aggregation. Client tăng ngân sách output khi retry phản hồi rỗng; snapshot trước phục hồi được giữ riêng. Latency mới nhất không cộng lại mọi lượt chạy thất bại; cache replay latency đã ghi. Bonus graph thắng ≥15 điểm % chưa đạt: nhóm multi_hop + cross_component + conflict là flat 87,5%, graph/hybrid 75%.
+Mẫu chỉ 25 câu, gồm 1 conflict và 2 aggregation; kết quả sau phục hồi lỗi API bằng tăng output khi phản hồi rỗng. Latency không cộng mọi lần thất bại; cache phát lại latency gốc. Bonus graph thắng ≥15 điểm % chưa đạt: nhóm multi_hop + cross_component + conflict có flat 87,5%, graph/hybrid 75%.
 
 **Bonus global summaries:** Louvain tạo **8 cộng đồng phủ 110 trang**. `global_rag.py` dùng LLM viết báo cáo cộng đồng; map cả 8 báo cáo thành điểm có nguồn/relevance, lọc/rank rồi reduce bằng generator chung. Evidence phải khớp fact trong notes. Đo bằng judge chung: **q07=0,5; q21=1; trung bình 75%**, recall 100%, không lỗi; flat 75%, graph 100%. q07 thiếu PageRank và sai khi nói chỉ betweenness xét hướng; chưa cải thiện accuracy. Chạy thật dùng **28/32 request bổ sung**: 8 index + 20 map/reduce/judge; giữ nguyên 150 kết quả gốc. Đã triển khai và đo tiêu chí global summaries. [Phương pháp](docs/GLOBAL_MAP_REDUCE.md), [kết quả/đáp án](docs/GLOBAL_BONUS_RESULTS.md). Mẫu n=2 và notes LLM hạn chế kết luận.
 
@@ -143,4 +143,4 @@ Mẫu chỉ có 25 câu, một bộ kết quả sau phục hồi lỗi API, 1 c�
 
 Tôi chọn heading BM25 + flat RAG làm baseline cho corpus này: 94% điểm, một logical call/câu, không cần index LLM. Agentic phù hợp khi cần khám phá thêm nguồn, nhưng mức tăng 2 điểm % chưa chắc chắn và tốn nhiều token/calls hơn. Wiki hữu ích rõ ở mâu thuẫn PDF; graph cần cải thiện xếp hạng passages và giữ ràng buộc ngữ nghĩa trước khi đầu tư thêm vào index.
 
-Nguồn số liệu: [benchmark](out/benchmark.md), [index costs](out/index_costs.json). Tái lập phân tích không gọi API bằng python -m tools.analyze_corpus và python -m tools.report_evidence; kiểm thử bằng python -m pytest -q --basetemp=out/pytest-local.
+Nguồn: [benchmark](out/benchmark.md), [index costs](out/index_costs.json); lệnh tái lập và kiểm thử trong [README](README.md).

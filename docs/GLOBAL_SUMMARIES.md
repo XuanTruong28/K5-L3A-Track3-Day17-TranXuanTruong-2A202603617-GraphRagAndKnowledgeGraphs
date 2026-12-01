@@ -52,7 +52,7 @@ The separate no-cutoff answer to the conflict question still picks PDFKit and om
 
 Build without paid calls: python -m kb.community_rag. The saved evaluation is in out/extensions_eval.json; the evaluator is tools/evaluate_extensions.py.
 This earlier experiment used the final five original approved provider attempts (including retries/cache effects), reaching 650/650. A later, separately approved LLM-report/map-reduce experiment used 28/32 additional attempts; see GLOBAL_BONUS_RESULTS.md.
-USD estimates remain unverified because gateway prices are placeholders.
+Saved token costs have subsequently been repriced at 405 input / 1620 output VND per million tokens; provider cache-read price is 162 VND but cache-hit counts were not saved. See [pricing](PRICING.md). Scores and answers are unchanged.
 
 ## Example community summary
 

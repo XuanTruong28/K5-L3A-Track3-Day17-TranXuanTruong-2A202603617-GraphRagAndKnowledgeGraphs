@@ -112,12 +112,26 @@ def main():
               "explicit learner confirmation recorded for the five scores")
     if all(tuple(p) == (0, 0) for p in config.PRICE.values()):
         warning("USD prices", "placeholders disclosed; token-based no-break-even conclusion remains valid")
+    elif (config.OUT / "pricing.json").exists():
+        prices = json.loads((config.OUT / "pricing.json").read_text(encoding="utf-8"))
+        expected_prices = tuple(prices["per_million_tokens"][k] / prices["vnd_per_usd"] for k in ("input", "output"))
+        check("Provider prices", all(abs(actual - expected) < 1e-12 for pair in config.PRICE.values()
+                                     for actual, expected in zip(pair, expected_prices)),
+              "405/1620/162 VND per 1M; documented USD conversion; cache-hit counts unavailable; learner-reported total USD 0.30")
     origin = git("config", "--get", "remote.origin.url").strip()
     name = urlsplit(origin).path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
     wanted = "K5-L3-Track3-DAY17-TranXuanTruong-2A202603617-AgentKnowledgeBase"
     check("Repository naming", name == wanted, f"required by SUBMISSION.md: {wanted}")
     check("Personal origin", "VinUni-AI20k" not in origin, "origin must not be the class Student repository")
-    warning("Commit / publication", "local changes are prepared; commit/push and the final coach-facing URL must be checked at submission time")
+    pending = git("status", "--porcelain", "--", "kb", "tools", "docs", "REPORT.md", "README.md", "out", ".env.example", ".gitignore").strip()
+    try:
+        synchronized = git("rev-parse", "HEAD").strip() == git("rev-parse", "@{upstream}").strip()
+    except subprocess.CalledProcessError:
+        synchronized = False
+    if pending or not synchronized:
+        warning("Commit / publication", "submission changes need commit/push or upstream verification")
+    else:
+        check("Commit / publication", True, "submission paths clean; HEAD equals upstream tracking ref; verify live remote separately")
     for name, status, detail in findings:
         print(f"[{status}] {name}: {detail}")
     if any(status == "GAP" for _, status, _ in findings):

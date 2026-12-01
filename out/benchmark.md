@@ -2,16 +2,33 @@
 
 25 questions · generator = MODEL_STRONG (`chib/deepseek-v4.1-flash`) · judge = same model, judge cost excluded
 
-prices (USD per 1M tokens in / out, as recorded per row): strong 0 / 0 · fast 0 / 0 · ZERO PRICE PLACEHOLDERS: costs are not verified billing; API usage may be paid
+prices (USD per 1M tokens in / out, as recorded per row): strong 0.0154757 / 0.0619029 · fast 0.0154757 / 0.0619029
 
 | system | accuracy | gold-page recall | latency (s) | LLM calls | tokens in / out | cost / q (USD) | errors |
 |---|---|---|---|---|---|---|---|
-| closed_book | 42% | 0% | 15.31 | 1.0 | 70 / 977 | 0.0000 | 0 |
-| flat | 94% | 93% | 2.95 | 1.0 | 1048 / 202 | 0.0000 | 0 |
-| agentic | 96% | 92% | 6.59 | 2.5 | 2583 / 462 | 0.0000 | 0 |
-| wiki | 90% | 96% | 3.32 | 1.0 | 2337 / 225 | 0.0000 | 0 |
-| graph | 82% | 100% | 2.93 | 1.0 | 2788 / 209 | 0.0000 | 0 |
-| hybrid | 82% | 100% | 3.20 | 1.0 | 2828 / 219 | 0.0000 | 0 |
+| closed_book | 42% | 0% | 15.31 | 1.0 | 70 / 977 | 0.00006155 | 0 |
+| flat | 94% | 93% | 2.95 | 1.0 | 1048 / 202 | 0.00002874 | 0 |
+| agentic | 96% | 92% | 6.59 | 2.5 | 2583 / 462 | 0.00006860 | 0 |
+| wiki | 90% | 96% | 3.32 | 1.0 | 2337 / 225 | 0.00005010 | 0 |
+| graph | 82% | 100% | 2.93 | 1.0 | 2788 / 209 | 0.00005610 | 0 |
+| hybrid | 82% | 100% | 3.20 | 1.0 | 2828 / 219 | 0.00005730 | 0 |
+
+## Published-price estimate
+
+Source: [chib/deepseek-v4.1-flash](https://vilao.ai/model/chib/deepseek-v4.1-flash) (2026-12-01). VND per 1M tokens: input 405; output 1620; cache read 162. USD conversion: 26170 VND/USD ([Vietcombank](https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx)).
+
+Post-hoc list-price estimate from saved successful-call token counts; all input priced as uncached because provider cache-hit token counts were not saved. System costs exclude judge, failed attempts and earlier probes; not an invoice reconciliation.
+
+Learner-reported total paid for the overall run: USD 0.30. This total is separate from the successful-call estimates below; no equal allocation or forced reconciliation.
+
+| system | estimated VND / query | estimated USD / query |
+|---|---:|---:|
+| closed_book | 1.610653 | 0.00006155 |
+| flat | 0.752215 | 0.00002874 |
+| agentic | 1.795316 | 0.00006860 |
+| wiki | 1.311179 | 0.00005010 |
+| graph | 1.468222 | 0.00005610 |
+| hybrid | 1.499585 | 0.00005730 |
 
 ## Accuracy by question type
 
@@ -28,8 +45,8 @@ prices (USD per 1M tokens in / out, as recorded per row): strong 0 / 0 · fast 0
 
 | index | LLM calls | tokens in / out | LLM time (s) | cost (USD) |
 |---|---|---|---|---|
-| wiki | 133 | 219884 / 320062 | 2726.5 | 0.0 |
-| graph | 110 | 143312 / 406092 | 3148.6 | 0.0 |
+| wiki | 133 | 219884 / 320062 | 2726.5 | 0.02321565 |
+| graph | 110 | 143312 / 406092 | 3148.6 | 0.02735615 |
 
 ## Per-question scores
 
@@ -61,4 +78,4 @@ prices (USD per 1M tokens in / out, as recorded per row): strong 0 / 0 · fast 0
 | q24 | unanswerable | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 | q25 | unanswerable | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 
-Prices come from PRICE_* in .env at run time (placeholders unless you set them); indexing cost is priced when the index is built. Latency = max(wall time, recorded LLM time): cache hits replay the original call latency.
+Prices are recorded per row; post-hoc repriced rows preserve original values in price_at_run/cost_usd_at_run. See out/pricing.json for published rates, FX and estimation limitations. Latency = max(wall time, recorded LLM time): cache hits replay the original call latency.

@@ -63,7 +63,7 @@ def main():
         raise SystemExit("Need 150 completed benchmark rows without system errors")
     results = {s: [latest[s, q] for q in ids] for s in systems}
     evidence = {"model": config.MODEL_STRONG, "n_questions": len(ids), "systems": {},
-                "price_status": "PRICE_* estimates require verification against gateway billing"}
+                "price_status": "published-rate estimates; source/FX/limits in out/pricing.json; total paid USD 0.30 is learner-reported"}
     for system, rows in results.items():
         typed = defaultdict(list)
         for row in rows:
@@ -75,6 +75,8 @@ def main():
             "calls": mean(r["calls"] for r in rows),
             "input_tokens": mean(r["input_tokens"] for r in rows),
             "output_tokens": mean(r["output_tokens"] for r in rows),
+            "estimated_cost_vnd_per_question": mean(r.get("cost_vnd", 0) for r in rows),
+            "estimated_cost_usd_per_question": mean(r["cost_usd"] for r in rows),
             "accuracy_by_type": {t: mean(scores) for t, scores in sorted(typed.items())},
             "perfect_recall_but_imperfect_answer": [r["id"] for r in rows if r.get("recall") == 1 and r["score"] < 1],
         }

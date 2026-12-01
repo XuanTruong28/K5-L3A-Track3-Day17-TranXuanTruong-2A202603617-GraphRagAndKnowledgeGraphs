@@ -45,7 +45,9 @@ one reduction and one judge: 28 logical calls. The approved additional cap is
 32 provider attempts, including failures/retries, persisted before each request.
 The original 650-request ledger is preserved. Cached replies do not consume a
 new provider attempt. A partial run resumes through the LLM cache and saved
-reports. Monetary cost is unknown because gateway token prices remain unverified.
+reports. Saved token costs are repriced at the published Vilao/Chipu rates;
+see [pricing, FX and billing limitations](PRICING.md). Original run-time prices
+remain recorded separately, while scores and answers stay unchanged.
 
 Artifacts: `out/global_community_reports.json`, `out/global_llm_eval.json`.
 The latter records answers, judge reasons, recall, tokens, map traces, indexing

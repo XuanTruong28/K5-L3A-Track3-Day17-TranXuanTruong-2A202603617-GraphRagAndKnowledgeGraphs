@@ -1,6 +1,6 @@
 {
-  "report_sha256": "c6faecdd9cf20a4c180fd5ee98bcfb8e78f0e80aa42d7925def4f15510d1b923",
-  "pdf_sha256": "a8dd4f59f072f66da527e20c8ed698d3301cbc67f361dbe3cbc1692ad32920c8",
+  "report_sha256": "2ccff7d5f4a09982aefbe177b8f9c2b46f34380d36a989cef345bf6fb8859e0a",
+  "pdf_sha256": "2d4cfe272b2bcc8b2ff5c7f6ab4ea21966e7112af734b92fd786afba6c269905",
   "pages": 3,
   "font_size_pt": 9.5,
   "renderer": "Chromium print + PDFium rasterization"

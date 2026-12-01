@@ -4,6 +4,7 @@
 out/*
 !out/benchmark.md
 !out/index_costs.json
+!out/pricing.json
 !out/bench_results.jsonl
 !out/community_index.json
 !out/extensions_eval.json
