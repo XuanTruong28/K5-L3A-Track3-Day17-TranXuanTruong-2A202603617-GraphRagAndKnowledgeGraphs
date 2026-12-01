@@ -121,7 +121,7 @@ def main():
     origin = git("config", "--get", "remote.origin.url").strip()
     name = urlsplit(origin).path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
     wanted = "K5-L3-Track3-DAY17-TranXuanTruong-2A202603617-AgentKnowledgeBase"
-    check("Repository naming", name == wanted, f"required by SUBMISSION.md: {wanted}")
+    check("Repository naming", name == wanted, f"original course naming pattern: {wanted}")
     check("Personal origin", "VinUni-AI20k" not in origin, "origin must not be the class Student repository")
     pending = git("status", "--porcelain", "--", "kb", "tools", "docs", "REPORT.md", "README.md", "out", ".env.example", ".gitignore").strip()
     try:

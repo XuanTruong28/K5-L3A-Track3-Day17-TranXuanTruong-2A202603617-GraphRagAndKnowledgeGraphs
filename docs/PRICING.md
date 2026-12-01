@@ -48,5 +48,5 @@ python -m tools.render_report
 ```
 
 The evidence-analysis command requires the previously built local graph/cache;
-these generated artifacts are excluded from Git as required by SUBMISSION.md.
+these generated artifacts are excluded from Git according to the original course submission instructions.
 `out/pricing.json` contains the reproducible pricing/FX snapshot.

@@ -32,7 +32,7 @@ Provider prices are now verified from the exact Vilao/Chipu route: 405 input, 16
 
 ## Outstanding submission conditions
 
-1. **Repository name:** SUBMISSION.md requires:
+1. **Repository name:** the original course submission instructions specify:
 
    K5-L3-Track3-DAY17-TranXuanTruong-2A202603617-AgentKnowledgeBase
 

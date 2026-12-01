@@ -14,7 +14,7 @@
 
 ---
 
-**Day 17 · Track 3 · Bài nộp cá nhân.** Xem [hướng dẫn nộp bài](SUBMISSION.md), [rubric](Rubric.md) và [mẫu báo cáo](REPORT_TEMPLATE.md).
+**Day 17 · Track 3 · Bài nộp cá nhân.** Xem [báo cáo hoàn chỉnh](REPORT.md), [kết quả benchmark](out/benchmark.md) và [kết quả bonus](docs/GLOBAL_BONUS_RESULTS.md).
 
 > Corpus: tài liệu SDK **Graph Nexus** (thư viện JavaScript vẽ đồ thị, hư cấu) —
 > <https://dark-kazansky.github.io/graph-nexus-docs/site/index.html> · 110 trang · đã crawl sẵn vào `data/raw/`.
@@ -340,9 +340,9 @@ python -m kb.benchmark --systems flat,agentic --ids q01,q11
 python -m kb.benchmark
 ```
 
-- Cách nộp, tên repo, danh sách tệp: [SUBMISSION.md](SUBMISSION.md).
-- Thang điểm 100 (+10 bonus), điều kiện được chấm, trừ điểm: [Rubric.md](Rubric.md).
-- Báo cáo: sao chép [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) thành `REPORT.md`.
+- Báo cáo hoàn chỉnh: [REPORT.md](REPORT.md).
+- Kết quả chạy sáu hệ thống: [out/benchmark.md](out/benchmark.md).
+- Kiểm chứng các phần đã hoàn thành: [docs/SUBMISSION_AUDIT.md](docs/SUBMISSION_AUDIT.md).
 - Dùng trợ lý AI khi làm lab: đọc [AGENTS.md](AGENTS.md).
 
 ## Stretch goals
