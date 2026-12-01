@@ -1,9 +1,22 @@
 # secrets
 .env
-# generated: keep only the two files you submit
+# generated: submission reports and supporting measured evidence only
 out/*
 !out/benchmark.md
 !out/index_costs.json
+!out/bench_results.jsonl
+!out/community_index.json
+!out/extensions_eval.json
+!out/global_community_reports.json
+!out/global_llm_eval.json
+!out/manual_review.md
+!out/manual_review.json
+!out/offline_analysis.md
+!out/offline_analysis.json
+!out/report_evidence.json
+!out/triple_validation.json
+!out/REPORT.pdf
+!out/report_render_manifest.json
 data/wiki/*.md
 # python / OS
 __pycache__/

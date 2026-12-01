@@ -1,0 +1,57 @@
+{
+  "wiki": {
+    "pages": 110,
+    "topics": 22,
+    "duplicates": 16,
+    "conflict_lines": 31,
+    "calls": 133,
+    "input_tokens": 219884,
+    "output_tokens": 320062,
+    "llm_seconds": 2726.5,
+    "cost_usd": 0.0,
+    "workers": 4,
+    "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+  },
+  "graph": {
+    "nodes": 1272,
+    "edges": 4491,
+    "node_types": {
+      "Feature": 285,
+      "Symbol": 266,
+      "Option": 163,
+      "Value": 126,
+      "Page": 110,
+      "Component": 99,
+      "Method": 75,
+      "Library": 49,
+      "Event": 44,
+      "Mode": 33,
+      "Section": 11,
+      "Object": 11
+    },
+    "relations": {
+      "MENTIONED_IN": 1472,
+      "RELATED": 770,
+      "MENTIONS": 434,
+      "LINKS_TO": 347,
+      "CONFIGURED_BY": 266,
+      "MEMBER_OF": 256,
+      "REQUIRES": 242,
+      "PART_OF": 221,
+      "IN_SECTION": 110,
+      "DEFAULT_IS": 99,
+      "NEXT": 95,
+      "IGNORES": 59,
+      "ALTERNATIVE_TO": 56,
+      "INCOMPATIBLE_WITH": 41,
+      "REPLACED_BY": 23
+    },
+    "calls": 110,
+    "input_tokens": 143312,
+    "output_tokens": 406092,
+    "llm_seconds": 3148.6,
+    "cost_usd": 0.0,
+    "workers": 4,
+    "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+  }
+}

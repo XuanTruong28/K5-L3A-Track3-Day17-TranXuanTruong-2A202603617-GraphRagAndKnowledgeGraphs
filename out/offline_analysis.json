@@ -1,0 +1,819 @@
+{
+  "mode": "offline; BM25 only; graph deterministic + derived; no answer accuracy measured",
+  "sections": {
+    "about": 5,
+    "basics": 8,
+    "best-practices": 7,
+    "examples": 13,
+    "features": 12,
+    "graph-nexus": 3,
+    "installing": 10,
+    "integrations": 6,
+    "site": 1,
+    "timeline-js": 24,
+    "timeline-react": 21
+  },
+  "shortest": {
+    "slug": "examples-teammessages",
+    "chars": 105
+  },
+  "longest": {
+    "slug": "graph-nexus-timeline-js-api",
+    "chars": 41246
+  },
+  "top_symbols": [
+    [
+      "Chart.load",
+      12
+    ],
+    [
+      "Chart.layout",
+      10
+    ],
+    [
+      "Chart.foreground",
+      8
+    ],
+    [
+      "Graph.neighbours",
+      6
+    ],
+    [
+      "Chart.expand",
+      6
+    ],
+    [
+      "Chart.merge",
+      6
+    ],
+    [
+      "Chart.setProperties",
+      6
+    ],
+    [
+      "Chart.options",
+      6
+    ],
+    [
+      "Chart.serialize",
+      5
+    ],
+    [
+      "Chart.filter",
+      5
+    ],
+    [
+      "Chart.show",
+      5
+    ],
+    [
+      "Chart.export",
+      5
+    ],
+    [
+      "Chart.getItem",
+      5
+    ],
+    [
+      "GraphNexus.create",
+      5
+    ],
+    [
+      "TimeBarEvents",
+      5
+    ]
+  ],
+  "duplicates": {
+    "graph-nexus-timeline-react-accessibility": "graph-nexus-timeline-js-accessibility",
+    "graph-nexus-timeline-react-api": "graph-nexus-timeline-js-api",
+    "graph-nexus-timeline-react-architecture": "graph-nexus-timeline-js-architecture",
+    "graph-nexus-timeline-react-docs": "graph-nexus-timeline-js-docs",
+    "graph-nexus-timeline-react-entities": "graph-nexus-timeline-js-entities",
+    "graph-nexus-timeline-react-events": "graph-nexus-timeline-js-events",
+    "graph-nexus-timeline-react-font-icons": "graph-nexus-timeline-js-font-icons",
+    "graph-nexus-timeline-react-graph-nexus-integration": "graph-nexus-timeline-js-graph-nexus-integration",
+    "graph-nexus-timeline-react-handling-events": "graph-nexus-timeline-js-handling-events",
+    "graph-nexus-timeline-react-handling-time": "graph-nexus-timeline-js-handling-time",
+    "graph-nexus-timeline-react-heatmap": "graph-nexus-timeline-js-heatmap",
+    "graph-nexus-timeline-react-markers": "graph-nexus-timeline-js-markers",
+    "graph-nexus-timeline-react-scales": "graph-nexus-timeline-js-scales",
+    "graph-nexus-timeline-react-time-series-charts": "graph-nexus-timeline-js-time-series-charts",
+    "graph-nexus-timeline-react-time-zones": "graph-nexus-timeline-js-time-zones",
+    "graph-nexus-timeline-react-timeline-basics": "graph-nexus-timeline-js-timeline-basics"
+  },
+  "retrieval": [
+    {
+      "id": "q01",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-integrations-webgl"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-basics-architecture",
+          "graph-nexus-about-performance",
+          "graph-nexus-best-practices-image-formats"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-basics-architecture",
+          "graph-nexus-about-performance"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q02",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-integrations-webgl"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-basics-architecture",
+          "site",
+          "graph-nexus-about-performance"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-about-performance",
+          "graph-nexus-basics-architecture"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q03",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-basics-layout-basics"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-basics-layout-basics",
+          "graph-nexus-basics-loading-data",
+          "graph-nexus-best-practices-troubleshooting",
+          "graph-nexus-basics-combos",
+          "graph-nexus-api"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-basics-layout-basics",
+          "graph-nexus-best-practices-troubleshooting",
+          "graph-nexus-basics-loading-data",
+          "graph-nexus-basics-combos"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q04",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-basics-combos",
+        "graph-nexus-basics-layout-basics"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-basics-combos",
+          "graph-nexus-basics-layout-basics",
+          "graph-nexus-features-node-and-combo-styling"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-basics-combos",
+          "graph-nexus-features-node-and-combo-styling",
+          "graph-nexus-basics-layout-basics"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q05",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-features-self-links"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-self-links",
+          "graph-nexus-features-aggregate-links"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-self-links",
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q06",
+      "type": "multi_hop",
+      "gold_pages": [
+        "graph-nexus-features-self-links",
+        "graph-nexus-features-graph-centrality"
+      ],
+      "fixed": {
+        "pages": [
+          "examples-centrality",
+          "graph-nexus-features-graph-centrality",
+          "graph-nexus-features-self-links",
+          "examples"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-graph-centrality",
+          "examples-centrality",
+          "graph-nexus-features-self-links",
+          "graph-nexus-api-signatures"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q07",
+      "type": "aggregation",
+      "gold_pages": [
+        "graph-nexus-features-graph-centrality"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-graph-centrality",
+          "examples-centrality",
+          "graph-nexus-features-combos-concepts",
+          "graph-nexus-features-graph-engine"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "examples-centrality",
+          "graph-nexus-features-graph-centrality",
+          "graph-nexus-features-graph-engine",
+          "graph-nexus-features-combos-concepts"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q08",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-basics-map-mode"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-basics-map-mode"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-basics-map-mode",
+          "graph-nexus-api"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q09",
+      "type": "cross_component",
+      "gold_pages": [
+        "graph-nexus-basics-map-mode",
+        "graph-nexus-basics-combos"
+      ],
+      "fixed": {
+        "pages": [
+          "examples",
+          "graph-nexus-basics-map-mode",
+          "graph-nexus-api"
+        ],
+        "recall": 0.5
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-basics-map-mode",
+          "examples",
+          "graph-nexus-api"
+        ],
+        "recall": 0.5
+      }
+    },
+    {
+      "id": "q10",
+      "type": "cross_component",
+      "gold_pages": [
+        "graph-nexus-features-3d-view",
+        "graph-nexus-basics-map-mode"
+      ],
+      "fixed": {
+        "pages": [
+          "examples",
+          "graph-nexus-api",
+          "graph-nexus-features-3d-view",
+          "graph-nexus-api-signatures",
+          "site"
+        ],
+        "recall": 0.5
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-3d-view",
+          "site",
+          "examples",
+          "graph-nexus-api"
+        ],
+        "recall": 0.5
+      }
+    },
+    {
+      "id": "q11",
+      "type": "conflict",
+      "gold_pages": [
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-about-security",
+        "graph-nexus-integrations-third-party-libraries"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-basics-architecture",
+          "graph-nexus-about-security",
+          "graph-nexus-integrations-third-party-libraries",
+          "graph-nexus",
+          "graph-nexus-features-chart-export"
+        ],
+        "recall": 0.6666666666666666
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-integrations-third-party-libraries",
+          "graph-nexus-about-security",
+          "graph-nexus-basics-architecture",
+          "graph-nexus",
+          "graph-nexus-features-chart-export",
+          "graph-nexus-features-pdf-export"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q12",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-features-pdf-export"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-pdf-export",
+          "graph-nexus-features-right-to-left-text",
+          "graph-nexus-features-chart-export"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-pdf-export",
+          "graph-nexus-features-right-to-left-text",
+          "graph-nexus"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q13",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-timeline-js-migration"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-timeline-react-migration",
+          "graph-nexus-timeline-js-migration",
+          "graph-nexus-timeline-react-entities"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-timeline-js-migration",
+          "graph-nexus-timeline-react-migration"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q14",
+      "type": "cross_component",
+      "gold_pages": [
+        "graph-nexus-timeline-react-migration",
+        "graph-nexus-timeline-js-migration"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-timeline-js-migration",
+          "graph-nexus-timeline-react-migration",
+          "graph-nexus-timeline-react-getting-started",
+          "graph-nexus-timeline-js-getting-started"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-timeline-js-migration",
+          "graph-nexus-timeline-react-migration",
+          "graph-nexus-timeline-react-getting-started"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q15",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-features-3d-view"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-3d-view",
+          "graph-nexus-api-signatures",
+          "examples-view3d"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-3d-view",
+          "graph-nexus-api-signatures"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q16",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-features-aggregate-links"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus-api-signatures",
+          "graph-nexus-features-graph-engine",
+          "graph-nexus-features-combos-concepts"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus-api-signatures",
+          "graph-nexus-features-graph-engine",
+          "graph-nexus-about-accessibility"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q17",
+      "type": "multi_hop",
+      "gold_pages": [
+        "graph-nexus-features-aggregate-links",
+        "graph-nexus-about-alpha-beta-features"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-about-alpha-beta-features",
+          "examples-aggregatedlinks",
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus-timeline-js-alpha-beta-features"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-about-alpha-beta-features",
+          "graph-nexus-features-aggregate-links",
+          "examples"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q18",
+      "type": "multi_hop",
+      "gold_pages": [
+        "graph-nexus-about-deprecation-process",
+        "graph-nexus-installing-upgrading"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-timeline-js-alpha-beta-features",
+          "graph-nexus-about-deprecation-process",
+          "graph-nexus-installing-graph-nexus-and-typescript",
+          "graph-nexus-basics-events-basics",
+          "graph-nexus-best-practices-obfuscation-requirements"
+        ],
+        "recall": 0.5
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-timeline-js-alpha-beta-features",
+          "graph-nexus-basics-events-basics",
+          "graph-nexus-about-deprecation-process",
+          "graph-nexus-best-practices-troubleshooting"
+        ],
+        "recall": 0.5
+      }
+    },
+    {
+      "id": "q19",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-installing-upgrading"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-installing-upgrading",
+          "graph-nexus-installing-graph-nexus-and-typescript",
+          "graph-nexus-installing-installing-graph-nexus",
+          "graph-nexus-timeline-react-architecture",
+          "graph-nexus-timeline-js-architecture"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-installing-upgrading",
+          "graph-nexus-installing-graph-nexus-and-typescript",
+          "graph-nexus-installing-installing-graph-nexus",
+          "graph-nexus"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q20",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-installing-upgrading"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-installing-upgrading",
+          "graph-nexus-about-alpha-beta-features",
+          "graph-nexus-best-practices-troubleshooting",
+          "graph-nexus-installing-using-graph-nexus-with-webpack",
+          "graph-nexus-installing-using-graph-nexus-with-rollup"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-installing-upgrading",
+          "graph-nexus-best-practices-troubleshooting",
+          "graph-nexus-installing-using-graph-nexus-with-webpack",
+          "graph-nexus-installing-using-graph-nexus-with-rollup",
+          "graph-nexus-installing-using-graph-nexus-with-plain-javascript"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q21",
+      "type": "aggregation",
+      "gold_pages": [
+        "graph-nexus-integrations-webgl"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-features-right-to-left-text",
+          "graph-nexus-about-performance",
+          "graph-nexus-best-practices-image-formats"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-integrations-webgl",
+          "graph-nexus-about-performance",
+          "graph-nexus-features-right-to-left-text"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q22",
+      "type": "single_hop",
+      "gold_pages": [
+        "graph-nexus-features-aggregate-links"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus-api-signatures",
+          "graph-nexus-api"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-features-aggregate-links",
+          "graph-nexus-api-signatures",
+          "graph-nexus-api"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q23",
+      "type": "multi_hop",
+      "gold_pages": [
+        "graph-nexus-about-performance",
+        "graph-nexus-basics-combos",
+        "graph-nexus-basics-layout-basics"
+      ],
+      "fixed": {
+        "pages": [
+          "graph-nexus-basics-combos",
+          "graph-nexus-basics-layout-basics",
+          "graph-nexus-about-performance"
+        ],
+        "recall": 1.0
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-basics-combos",
+          "graph-nexus-basics-layout-basics",
+          "graph-nexus-about-performance"
+        ],
+        "recall": 1.0
+      }
+    },
+    {
+      "id": "q24",
+      "type": "unanswerable",
+      "gold_pages": [],
+      "fixed": {
+        "pages": [
+          "graph-nexus-integrations-third-party-libraries",
+          "examples-suppliernetwork",
+          "graph-nexus-timeline-js-handling-time",
+          "graph-nexus-timeline-react-handling-time",
+          "graph-nexus-installing-graph-nexus-and-typescript"
+        ],
+        "recall": null
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-integrations-third-party-libraries",
+          "examples-suppliernetwork",
+          "graph-nexus-installing-graph-nexus-and-typescript",
+          "graph-nexus-installing-using-graph-nexus-with-rollup",
+          "graph-nexus-best-practices-troubleshooting",
+          "graph-nexus-installing-installing-graph-nexus"
+        ],
+        "recall": null
+      }
+    },
+    {
+      "id": "q25",
+      "type": "unanswerable",
+      "gold_pages": [],
+      "fixed": {
+        "pages": [
+          "graph-nexus-integrations-neo4j-tutorial",
+          "graph-nexus-timeline-react-getting-started",
+          "graph-nexus-installing-using-graph-nexus-with-webpack",
+          "graph-nexus-timeline-js-getting-started",
+          "graph-nexus-timeline-js-architecture"
+        ],
+        "recall": null
+      },
+      "heading": {
+        "pages": [
+          "graph-nexus-timeline-react-getting-started",
+          "graph-nexus-timeline-js-architecture",
+          "graph-nexus-timeline-js-getting-started",
+          "graph-nexus-integrations-neo4j-tutorial",
+          "site"
+        ],
+        "recall": null
+      }
+    }
+  ],
+  "graph": {
+    "nodes": 398,
+    "edges": 1398,
+    "node_types": {
+      "Page": 110,
+      "Section": 11,
+      "Symbol": 266,
+      "Object": 11
+    },
+    "relations": {
+      "IN_SECTION": 110,
+      "LINKS_TO": 347,
+      "NEXT": 95,
+      "MENTIONS": 434,
+      "RELATED": 156,
+      "MEMBER_OF": 256
+    },
+    "layers": {
+      "deterministic": 1242,
+      "derived": 156
+    }
+  },
+  "graph_ablation": {
+    "id": "q11",
+    "seeds": [
+      "page:graph-nexus-integrations-third-party-libraries",
+      "page:graph-nexus-about-security",
+      "page:graph-nexus-basics-architecture"
+    ],
+    "default": {
+      "nodes": 22,
+      "edges": 35,
+      "pages_in_context": [
+        "graph-nexus",
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-best-practices-cross-origin-images-cors",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-about-security",
+        "graph-nexus-basics-architecture",
+        "graph-nexus-best-practices-obfuscation-requirements",
+        "graph-nexus-integrations-webgl",
+        "graph-nexus-installing-installing-graph-nexus",
+        "site",
+        "graph-nexus-api-signatures",
+        "graph-nexus-about-performance",
+        "graph-nexus-best-practices-image-formats",
+        "graph-nexus-basics-map-mode"
+      ],
+      "recall": 1.0
+    },
+    "no_cutoff": {
+      "nodes": 122,
+      "edges": 181,
+      "pages_in_context": [
+        "graph-nexus",
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-timeline-js-export",
+        "graph-nexus-best-practices-cross-origin-images-cors",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-basics-map-mode",
+        "graph-nexus-about-accessibility",
+        "graph-nexus-about-alpha-beta-features",
+        "graph-nexus-about-deprecation-process",
+        "graph-nexus-about-performance",
+        "graph-nexus-about-security",
+        "graph-nexus-api-signatures",
+        "graph-nexus-basics-architecture",
+        "graph-nexus-basics-chart-basics",
+        "graph-nexus-basics-combos",
+        "graph-nexus-basics-events-basics",
+        "graph-nexus-basics-layout-basics",
+        "graph-nexus-basics-loading-data",
+        "graph-nexus-basics-time-bar",
+        "graph-nexus-best-practices-asynchronous-javascript",
+        "graph-nexus-best-practices-coding-and-testing-tips",
+        "graph-nexus-best-practices-image-formats",
+        "graph-nexus-best-practices-obfuscation-requirements",
+        "graph-nexus-best-practices-resizing-components",
+        "graph-nexus-best-practices-troubleshooting",
+        "graph-nexus-features-3d-view",
+        "graph-nexus-features-aggregate-links",
+        "graph-nexus-features-combos-concepts"
+      ],
+      "recall": 1.0
+    }
+  }
+}

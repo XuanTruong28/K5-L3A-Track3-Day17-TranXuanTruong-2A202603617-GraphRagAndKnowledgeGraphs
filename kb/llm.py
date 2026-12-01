@@ -117,7 +117,7 @@ def _load_cache() -> dict[str, dict]:
     if _cache is None:
         _cache = {}
         if _CACHE_FILE.exists():
-            for line in _CACHE_FILE.read_text().splitlines():
+            for line in _CACHE_FILE.read_text(encoding="utf-8").splitlines():
                 try:
                     row = json.loads(line)
                     _cache[row["key"]] = row
@@ -168,16 +168,34 @@ def _bedrock(model: str, system: str, prompt: str, max_tokens: int) -> tuple[str
     return text, resp["usage"]["inputTokens"], resp["usage"]["outputTokens"]
 
 
+class EmptyCompletionError(RuntimeError):
+    """The API completed successfully but used the budget before final content."""
+
+
 def _openai(model: str, system: str, prompt: str, max_tokens: int) -> tuple[str, int, int]:
     from openai import OpenAI
 
-    client = OpenAI(base_url=os.getenv("OPENAI_BASE_URL") or None)
+    client = OpenAI(
+        api_key=os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY"),
+        base_url=os.getenv("API_BASE_URL") or os.getenv("OPENAI_BASE_URL") or None,
+        timeout=120.0, max_retries=0)
+    limit_param = os.getenv("API_TOKEN_LIMIT_PARAM", "max_completion_tokens")
+    if limit_param not in {"max_tokens", "max_completion_tokens"}:
+        raise ValueError("API_TOKEN_LIMIT_PARAM must be max_tokens or max_completion_tokens")
+    options = {limit_param: max_tokens}
+    thinking = os.getenv("API_THINKING_MODE", "")
+    if thinking:
+        if thinking not in {"enabled", "disabled"}:
+            raise ValueError("API_THINKING_MODE must be enabled or disabled")
+        options["extra_body"] = {"thinking": {"type": thinking}}
     resp = client.chat.completions.create(
-        # Newer OpenAI models take max_completion_tokens and reject a custom temperature.
-        model=model, max_completion_tokens=max_tokens,
+        model=model, **options,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}])
     u = resp.usage
-    return resp.choices[0].message.content or "", u.prompt_tokens, u.completion_tokens
+    content = resp.choices[0].message.content or ""
+    if not content.strip():
+        raise EmptyCompletionError("The API returned empty final content; retry with a larger output budget")
+    return content, u.prompt_tokens, u.completion_tokens
 
 
 def _claude_cli(model: str, system: str, prompt: str, max_tokens: int) -> tuple[str, int, int]:
@@ -235,7 +253,7 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
     cache = _load_cache()
     use_cache = use_cache and os.getenv("LLM_NO_CACHE", "") != "1"
     u = usage()
-    if use_cache and provider != "stub" and key in cache:
+    if use_cache and provider != "stub" and key in cache and cache[key]["text"].strip():
         row = cache[key]
         u.calls += 1
         u.cached_calls += 1
@@ -248,12 +266,22 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
 
     fn = _PROVIDERS[provider]
     t0 = time.time()
+    call_max_tokens = max(max_tokens, cache.get(key, {}).get("retry_max_tokens", 0))
     for attempt in range(4):
         try:
-            text, tin, tout = fn(model, system, prompt, max_tokens)
+            text, tin, tout = fn(model, system, prompt, call_max_tokens)
             break
         except Exception as exc:  # retry transient errors with backoff
+            if isinstance(exc, EmptyCompletionError):
+                call_max_tokens = min(max(call_max_tokens * 2, 2048), 8192)
             if attempt == 3 or provider == "stub":
+                if isinstance(exc, EmptyCompletionError) and provider != "stub":
+                    hint = {"key": key, "text": "", "in": 0, "out": 0, "sec": 0,
+                            "retry_max_tokens": call_max_tokens, "kind": "empty_completion_retry_hint"}
+                    with _lock:
+                        cache[key] = hint
+                        with _CACHE_FILE.open("a", encoding="utf-8") as f:
+                            f.write(json.dumps(hint) + "\n")
                 raise
             wait = 2 ** attempt * 3
             print(f"  [llm] {type(exc).__name__}: {str(exc)[:120]} -> retry in {wait}s")
@@ -266,10 +294,11 @@ def chat(prompt: str, system: str = "You are a helpful assistant.", tier: str = 
     u.by_tier[tier][0] += tin
     u.by_tier[tier][1] += tout
     if provider != "stub":
-        row = {"key": key, "text": text, "in": tin, "out": tout, "sec": round(sec, 2)}
+        row = {"key": key, "text": text, "in": tin, "out": tout, "sec": round(sec, 2),
+               "effective_max_tokens": call_max_tokens}
         with _lock:
             cache[key] = row
-            with _CACHE_FILE.open("a") as f:
+            with _CACHE_FILE.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return text
 

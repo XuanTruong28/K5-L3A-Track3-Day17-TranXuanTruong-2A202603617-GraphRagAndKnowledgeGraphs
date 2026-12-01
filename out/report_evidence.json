@@ -1,0 +1,870 @@
+{
+  "model": "chib/deepseek-v4.1-flash",
+  "n_questions": 25,
+  "systems": {
+    "closed_book": {
+      "accuracy": 0.42,
+      "recall": 0.0,
+      "calls": 1,
+      "input_tokens": 69.56,
+      "output_tokens": 976.84,
+      "accuracy_by_type": {
+        "aggregation": 0.25,
+        "conflict": 0.0,
+        "cross_component": 0.3333333333333333,
+        "multi_hop": 0.625,
+        "single_hop": 0.34615384615384615,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": []
+    },
+    "flat": {
+      "accuracy": 0.94,
+      "recall": 0.9347826086956522,
+      "calls": 1,
+      "input_tokens": 1048.04,
+      "output_tokens": 202.32,
+      "accuracy_by_type": {
+        "aggregation": 0.75,
+        "conflict": 0.5,
+        "cross_component": 1.0,
+        "multi_hop": 0.875,
+        "single_hop": 1.0,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": [
+        "q07",
+        "q11"
+      ]
+    },
+    "agentic": {
+      "accuracy": 0.96,
+      "recall": 0.9202898550724637,
+      "calls": 2.48,
+      "input_tokens": 2583.28,
+      "output_tokens": 462.4,
+      "accuracy_by_type": {
+        "aggregation": 1.0,
+        "conflict": 0.5,
+        "cross_component": 1.0,
+        "multi_hop": 0.875,
+        "single_hop": 1.0,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": []
+    },
+    "wiki": {
+      "accuracy": 0.9,
+      "recall": 0.9565217391304348,
+      "calls": 1,
+      "input_tokens": 2337.32,
+      "output_tokens": 225.04,
+      "accuracy_by_type": {
+        "aggregation": 1.0,
+        "conflict": 1.0,
+        "cross_component": 0.6666666666666666,
+        "multi_hop": 0.875,
+        "single_hop": 0.9230769230769231,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": [
+        "q04",
+        "q18",
+        "q19"
+      ]
+    },
+    "graph": {
+      "accuracy": 0.82,
+      "recall": 1.0,
+      "calls": 1,
+      "input_tokens": 2788.44,
+      "output_tokens": 209.2,
+      "accuracy_by_type": {
+        "aggregation": 1.0,
+        "conflict": 0.5,
+        "cross_component": 0.8333333333333334,
+        "multi_hop": 0.75,
+        "single_hop": 0.8076923076923077,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": [
+        "q03",
+        "q11",
+        "q14",
+        "q16",
+        "q17",
+        "q18",
+        "q19"
+      ]
+    },
+    "hybrid": {
+      "accuracy": 0.82,
+      "recall": 1.0,
+      "calls": 1,
+      "input_tokens": 2828.44,
+      "output_tokens": 218.56,
+      "accuracy_by_type": {
+        "aggregation": 1.0,
+        "conflict": 0.5,
+        "cross_component": 0.8333333333333334,
+        "multi_hop": 0.75,
+        "single_hop": 0.8076923076923077,
+        "unanswerable": 1.0
+      },
+      "perfect_recall_but_imperfect_answer": [
+        "q03",
+        "q11",
+        "q12",
+        "q14",
+        "q17",
+        "q18",
+        "q19"
+      ]
+    }
+  },
+  "price_status": "PRICE_* estimates require verification against gateway billing",
+  "paired_bootstrap_vs_flat": {
+    "closed_book": {
+      "difference": -0.52,
+      "ci_95": [
+        -0.66,
+        -0.4
+      ],
+      "resamples": 1000,
+      "seed": 17
+    },
+    "agentic": {
+      "difference": 0.02,
+      "ci_95": [
+        0.0,
+        0.06
+      ],
+      "resamples": 1000,
+      "seed": 17
+    },
+    "wiki": {
+      "difference": -0.04,
+      "ci_95": [
+        -0.16,
+        0.06
+      ],
+      "resamples": 1000,
+      "seed": 17
+    },
+    "graph": {
+      "difference": -0.12,
+      "ci_95": [
+        -0.24,
+        0.0
+      ],
+      "resamples": 1000,
+      "seed": 17
+    },
+    "hybrid": {
+      "difference": -0.12,
+      "ci_95": [
+        -0.24,
+        0.0
+      ],
+      "resamples": 1000,
+      "seed": 17
+    }
+  },
+  "index_costs": {
+    "wiki": {
+      "pages": 110,
+      "topics": 22,
+      "duplicates": 16,
+      "conflict_lines": 31,
+      "calls": 133,
+      "input_tokens": 219884,
+      "output_tokens": 320062,
+      "llm_seconds": 2726.5,
+      "cost_usd": 0.0,
+      "workers": 4,
+      "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+    },
+    "graph": {
+      "nodes": 1272,
+      "edges": 4491,
+      "node_types": {
+        "Feature": 285,
+        "Symbol": 266,
+        "Option": 163,
+        "Value": 126,
+        "Page": 110,
+        "Component": 99,
+        "Method": 75,
+        "Library": 49,
+        "Event": 44,
+        "Mode": 33,
+        "Section": 11,
+        "Object": 11
+      },
+      "relations": {
+        "MENTIONED_IN": 1472,
+        "RELATED": 770,
+        "MENTIONS": 434,
+        "LINKS_TO": 347,
+        "CONFIGURED_BY": 266,
+        "MEMBER_OF": 256,
+        "REQUIRES": 242,
+        "PART_OF": 221,
+        "IN_SECTION": 110,
+        "DEFAULT_IS": 99,
+        "NEXT": 95,
+        "IGNORES": 59,
+        "ALTERNATIVE_TO": 56,
+        "INCOMPATIBLE_WITH": 41,
+        "REPLACED_BY": 23
+      },
+      "calls": 110,
+      "input_tokens": 143312,
+      "output_tokens": 406092,
+      "llm_seconds": 3148.6,
+      "cost_usd": 0.0,
+      "workers": 4,
+      "price_status": "estimate using configured PRICE_*; verify against gateway billing"
+    }
+  },
+  "triple_validation": {
+    "total": 1009,
+    "invalid_structure": 0,
+    "invalid_ontology": 0,
+    "invalid_evidence": 2,
+    "duplicates": 0,
+    "accepted": 1007,
+    "over_limit": 0
+  },
+  "triple_reply_quality": {
+    "valid_json_array": 110
+  },
+  "graph": {
+    "nodes": 1272,
+    "edges": 4491,
+    "node_types": {
+      "Page": 110,
+      "Section": 11,
+      "Symbol": 266,
+      "Object": 11,
+      "Feature": 285,
+      "Option": 163,
+      "Value": 126,
+      "Component": 99,
+      "Event": 44,
+      "Mode": 33,
+      "Method": 75,
+      "Library": 49
+    },
+    "relations": {
+      "IN_SECTION": 110,
+      "RELATED": 770,
+      "LINKS_TO": 347,
+      "NEXT": 95,
+      "MENTIONS": 434,
+      "MEMBER_OF": 256,
+      "CONFIGURED_BY": 266,
+      "IGNORES": 59,
+      "REQUIRES": 242,
+      "PART_OF": 221,
+      "ALTERNATIVE_TO": 56,
+      "MENTIONED_IN": 1472,
+      "DEFAULT_IS": 99,
+      "REPLACED_BY": 23,
+      "INCOMPATIBLE_WITH": 41
+    },
+    "layers": {
+      "deterministic": 1242,
+      "derived": 2242,
+      "llm": 1007
+    }
+  },
+  "agentic_traces": [
+    {
+      "id": "q01",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "single_hop",
+      "steps": 4,
+      "sufficient": false,
+      "trace": [
+        {
+          "sufficient": false,
+          "missing": "When you must switch WebGL off / force Canvas rendering (the circumstances or requirements for using canvas mode)",
+          "action": "search",
+          "arg": "GraphNexus.mode(\"canvas\") WebGL unsupported requirements force Canvas rendering",
+          "added": [
+            "graph-nexus-api-signatures#13",
+            "graph-nexus-integrations-webgl#2"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "The circumstances that require/prefer forcing Canvas mode (when you must switch WebGL off) — e.g. unsupported environments, no hardware acceleration, headless/export use",
+          "action": "search",
+          "arg": "canvas mode fallback when WebGL not supported hardware acceleration headless environment rendering",
+          "added": [
+            "graph-nexus-integrations-webgl#0"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "The circumstances/conditions that require switching WebGL off (e.g. Recommendations, Limitations and Known Issues, unsupported environments) — likely in sections of the WebGL page not yet shown",
+          "action": "open_page",
+          "arg": "graph-nexus-integrations-webgl",
+          "added": [
+            "graph-nexus-integrations-webgl#page"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Explicit guidance on when to force Canvas mode (circumstances/conditions) — the Limitations list implies it but a section on rendering mode choice may state it directly",
+          "action": "open_page",
+          "arg": "graph-nexus-about-performance",
+          "added": [
+            "graph-nexus-about-performance#page"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "multi_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "aggregation",
+      "steps": 3,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": false,
+          "missing": "Which centrality measures besides PageRank account for link direction, and which one ignores it",
+          "action": "search",
+          "arg": "centrality measures directed graph link direction Degree Closeness Betweenness PageRank",
+          "added": [
+            "examples-centrality#2",
+            "graph-nexus-api#11",
+            "examples#2"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Which centrality measures besides PageRank account for link direction, and which one ignores direction",
+          "action": "open_page",
+          "arg": "graph-nexus-features-graph-centrality",
+          "added": [
+            "graph-nexus-features-graph-centrality#page"
+          ]
+        },
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "cross_component",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "cross_component",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "conflict",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "single_hop",
+      "steps": 2,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": false,
+          "missing": "What specifically replaced closed groups (evidence only mentions a 'new lens' but doesn't explicitly state it as the replacement)",
+          "action": "open_page",
+          "arg": "graph-nexus-timeline-js-migration",
+          "added": [
+            "graph-nexus-timeline-js-migration#page"
+          ]
+        },
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "cross_component",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "multi_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "multi_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "aggregation",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "single_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "multi_hop",
+      "steps": 1,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "unanswerable",
+      "steps": 4,
+      "sufficient": false,
+      "trace": [
+        {
+          "sufficient": false,
+          "missing": "Commercial Nexus license cost per developer seat (pricing/licensing page)",
+          "action": "search",
+          "arg": "Nexus commercial license pricing per developer seat",
+          "added": [
+            "graph-nexus-best-practices-troubleshooting#2"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Commercial Nexus license cost per developer seat — no pricing or licensing page found yet",
+          "action": "search",
+          "arg": "license pricing developer seat cost commercial",
+          "added": [
+            "graph-nexus-installing-using-graph-nexus-with-webpack#4"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Commercial Nexus license cost per developer seat — no pricing or licensing page has been retrieved yet",
+          "action": "follow_links",
+          "arg": "graph-nexus-integrations-third-party-libraries",
+          "added": [
+            "graph-nexus-integrations-third-party-libraries#links"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Commercial Nexus license cost per developer seat — no pricing, licensing, or purchase page has been retrieved yet",
+          "action": "search",
+          "arg": "Graph Nexus licensing options pricing page",
+          "added": [
+            "graph-nexus-api#11",
+            "graph-nexus-api-signatures#66",
+            "graph-nexus-features-graph-centrality#5",
+            "graph-nexus-integrations-vue-reference#1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "unanswerable",
+      "steps": 4,
+      "sufficient": true,
+      "trace": [
+        {
+          "sufficient": false,
+          "missing": "Nothing in the evidence covers installing Nexus in a Svelte application; only React and vanilla JS installation are documented.",
+          "action": "search",
+          "arg": "Svelte integration install graph-nexus",
+          "added": [
+            "examples#13"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "No evidence of Svelte-specific installation steps; only React and vanilla JS installs are documented, and the prior Svelte search returned nothing relevant.",
+          "action": "search",
+          "arg": "Svelte framework support graph-nexus svelte package",
+          "added": [
+            "graph-nexus-about-deprecation-process#0",
+            "graph-nexus-installing-installing-graph-nexus#3",
+            "graph-nexus-installing-upgrading#3",
+            "site#13"
+          ]
+        },
+        {
+          "sufficient": false,
+          "missing": "Still no Svelte-specific guidance: whether Nexus has a Svelte wrapper or how to use it in a Svelte component (only React/Vue/Angular wrappers and vanilla installs are documented). Need to confirm whether any Svelte page or note exists.",
+          "action": "follow_links",
+          "arg": "graph-nexus-installing-installing-graph-nexus",
+          "added": [
+            "graph-nexus-installing-installing-graph-nexus#links"
+          ]
+        },
+        {
+          "sufficient": true,
+          "missing": "",
+          "action": "answer",
+          "arg": "",
+          "added": []
+        }
+      ]
+    }
+  ],
+  "conflict_graph_ablation": {
+    "id": "q11",
+    "seeds": [
+      "ent:pdf export",
+      "ent:require",
+      "ent:export",
+      "ent:nexus",
+      "page:graph-nexus-integrations-third-party-libraries",
+      "page:graph-nexus-about-security",
+      "page:graph-nexus-basics-architecture"
+    ],
+    "default": {
+      "nodes": 236,
+      "edges": 521,
+      "context_chars": 9084,
+      "pages": [
+        "graph-nexus-basics-architecture",
+        "graph-nexus",
+        "graph-nexus-about-security",
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "site",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-installing-upgrading",
+        "graph-nexus-best-practices-asynchronous-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-react",
+        "graph-nexus-integrations-react-reference",
+        "graph-nexus-api",
+        "graph-nexus-timeline-js-docs",
+        "graph-nexus-timeline-react-docs",
+        "graph-nexus-timeline-react-export",
+        "graph-nexus-timeline-js-export",
+        "graph-nexus-timeline-js-api",
+        "graph-nexus-timeline-react-api",
+        "graph-nexus-best-practices-obfuscation-requirements",
+        "graph-nexus-timeline-js-font-icons"
+      ],
+      "recall": 1.0
+    },
+    "no_cutoff": {
+      "nodes": 490,
+      "edges": 1423,
+      "context_chars": 9490,
+      "pages": [
+        "graph-nexus-basics-architecture",
+        "graph-nexus",
+        "graph-nexus-about-security",
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "site",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-installing-upgrading",
+        "graph-nexus-best-practices-asynchronous-javascript",
+        "graph-nexus-timeline-js-alpha-beta-features",
+        "graph-nexus-timeline-react-architecture",
+        "graph-nexus-installing-using-graph-nexus-with-react",
+        "graph-nexus-integrations-react-reference",
+        "graph-nexus-api",
+        "graph-nexus-timeline-js-getting-started",
+        "graph-nexus-timeline-js-docs",
+        "graph-nexus-timeline-react-docs",
+        "graph-nexus-timeline-react-export",
+        "graph-nexus-timeline-js-export",
+        "graph-nexus-timeline-js-api",
+        "graph-nexus-timeline-react-api",
+        "graph-nexus-timeline-js-graph-nexus-integration",
+        "graph-nexus-timeline-react-graph-nexus-integration",
+        "graph-nexus-best-practices-obfuscation-requirements"
+      ],
+      "recall": 1.0
+    }
+  },
+  "break_even_token_coefficients": {
+    "wiki": {
+      "index_input": 219884,
+      "index_output": 320062,
+      "input_saved_per_question": -1289.2800000000002,
+      "output_saved_per_question": -22.72,
+      "formula": "ceil((index_input*P_in+index_output*P_out)/(input_saved*P_in+output_saved*P_out)); only when denominator > 0"
+    },
+    "graph": {
+      "index_input": 143312,
+      "index_output": 406092,
+      "input_saved_per_question": -1740.4,
+      "output_saved_per_question": -6.8799999999999955,
+      "formula": "ceil((index_input*P_in+index_output*P_out)/(input_saved*P_in+output_saved*P_out)); only when denominator > 0"
+    }
+  }
+}

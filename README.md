@@ -276,6 +276,68 @@ Báo cáo gồm: accuracy, gold-page recall, latency, số lời gọi LLM, toke
 
 ## Nộp bài và chấm điểm
 
+### Kiểm tra bản triển khai hiện tại
+
+Các TODO Part 2–7 và `similar_layer` đã được triển khai. Chạy kiểm tra trên Windows
+(đặt thư mục tạm trong repo nếu thư mục temp hệ thống bị chặn quyền):
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python -m pytest -q --basetemp=out/pytest-local
+python -m tools.verify_offline
+python -m tools.analyze_corpus
+python -m tools.report_evidence
+```
+
+`tools.verify_offline` kiểm tra đủ 6 luồng bằng phản hồi LLM giả trong thư mục tạm,
+không tạo benchmark thật. `tools.analyze_corpus` đo corpus và recall BM25, ghi
+`out/offline_analysis.json` và `.md`. Đã chạy wiki 110 trang/22 chủ đề, graph đầy đủ
+1.272 node/4.491 cạnh và benchmark 150/150 kết quả, không còn lỗi hệ thống ở bản mới nhất.
+Accuracy: closed_book 42%, flat 94%, agentic 96%, wiki 90%, graph/hybrid 82%.
+`REPORT.md` tổng hợp số liệu thực tế và đối chiếu 5 đáp án; danh tính người đối chiếu
+được ghi trong `out/manual_review.md`. Đơn giá USD của gateway chưa xác minh,
+vì vậy `PRICE_*=0` là placeholder, không phải API miễn phí.
+Chỉ lưu key trong `.env`, không gửi key qua chat hoặc commit vào Git.
+
+Các lệnh kiểm tra/phân tích trên không gọi API thật. Để sinh lại bảng từ kết quả
+đã lưu, dùng `python -m kb.benchmark --report`; không cần chạy lại benchmark.
+
+Bonus cộng đồng gồm baseline trích xuất `kb/community_rag.py` và bản LLM
+`kb/global_rag.py`: Louvain tạo 8 nhóm phủ 110 trang, LLM viết báo cáo cộng đồng,
+map các điểm có nguồn/relevance rồi reduce bằng generator chung. Đo thật trên hai
+câu aggregation: q07=0,5; q21=1, trung bình 75%, recall 100%, không lỗi.
+Xem [phương pháp](docs/GLOBAL_MAP_REDUCE.md), [kết quả](docs/GLOBAL_BONUS_RESULTS.md)
+và [baseline trích xuất](docs/GLOBAL_SUMMARIES.md). Ma trận 150 kết quả gốc giữ nguyên.
+Kiểm tra offline: `python -m tools.verify_global_offline`.
+Kế hoạch chạy: `python -m tools.evaluate_global_bonus`; thêm `--run` chỉ khi đã có
+hạn mức API bổ sung được duyệt. Đọc kết quả: `python -m tools.report_global_bonus`.
+
+Kiểm tra gói nộp mà không gọi API: `python -m tools.check_submission`.
+Lệnh báo riêng các điều kiện cần xác nhận như tên repo, kiểm tra tay của học viên
+và giá USD; nó không tự commit/push hoặc xác nhận điểm thay coach.
+
+Xuất báo cáo PDF local (cần Chrome/Edge và dependency tùy chọn):
+
+```powershell
+python -m pip install --target out/pdf-deps -r requirements-report.txt
+python -m tools.render_report
+```
+
+PDF và ảnh kiểm tra nằm trong `out/`, không chứa API key. Ngân sách gốc đã dùng/dự
+phòng 650/650 lượt; bonus dùng 28/32 lượt bổ sung được duyệt riêng. Kiểm tra,
+đọc kết quả và render PDF không cần gọi API. Gói nộp local:
+`python -m tools.package_submission` (không tự commit/push).
+
+Để chạy với model thật sau khi cấu hình provider và tên model:
+
+```powershell
+python check_setup.py
+python -m kb.compile_wiki
+python -m kb.graph_build
+python -m kb.benchmark --systems flat,agentic --ids q01,q11
+python -m kb.benchmark
+```
+
 - Cách nộp, tên repo, danh sách tệp: [SUBMISSION.md](SUBMISSION.md).
 - Thang điểm 100 (+10 bonus), điều kiện được chấm, trừ điểm: [Rubric.md](Rubric.md).
 - Báo cáo: sao chép [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md) thành `REPORT.md`.

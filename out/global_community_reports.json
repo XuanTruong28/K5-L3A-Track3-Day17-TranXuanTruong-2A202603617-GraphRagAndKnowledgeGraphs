@@ -1,0 +1,868 @@
+{
+  "method": "Louvain + LLM community reports + rated map-reduce",
+  "input_fingerprint": "d114137d0baf3d2f21ab41ffd1c4b3a98857dc9cf55472338a6f6c3156662bf9",
+  "communities": [
+    {
+      "id": "community:000",
+      "pages": [
+        "graph-nexus-timeline-react-api",
+        "graph-nexus-timeline-js-api",
+        "graph-nexus-timeline-react-docs",
+        "graph-nexus-timeline-js-docs",
+        "graph-nexus-timeline-js-timeline-basics",
+        "graph-nexus-timeline-react-events",
+        "graph-nexus-timeline-react-timeline-basics",
+        "graph-nexus-timeline-js-events",
+        "graph-nexus-timeline-js-time-series-charts",
+        "graph-nexus-timeline-react-getting-started",
+        "graph-nexus-timeline-react-accessibility",
+        "graph-nexus-timeline-react-markers",
+        "graph-nexus-timeline-js-heatmap",
+        "graph-nexus-timeline-js-migration",
+        "graph-nexus-timeline-react-handling-events",
+        "graph-nexus-timeline-js-entities",
+        "graph-nexus-timeline-js-scales",
+        "graph-nexus-timeline-react-heatmap",
+        "graph-nexus-timeline-react-entities",
+        "graph-nexus-timeline-react-export",
+        "graph-nexus-timeline-react-time-series-charts",
+        "graph-nexus-timeline-react-scales",
+        "graph-nexus-timeline-react-instance-methods",
+        "graph-nexus-timeline-js-accessibility",
+        "graph-nexus-timeline-js-getting-started",
+        "graph-nexus-timeline-js-markers",
+        "graph-nexus-timeline-js-export",
+        "graph-nexus-timeline-react-state-management",
+        "graph-nexus-timeline-js-handling-data",
+        "graph-nexus-timeline-js-handling-events",
+        "graph-nexus-about-alpha-beta-features",
+        "graph-nexus-timeline-js-alpha-beta-features",
+        "graph-nexus-timeline-js-updating-data",
+        "graph-nexus-timeline-js-updating",
+        "graph-nexus-timeline-react-migration",
+        "graph-nexus-timeline-js-obfuscation-requirements"
+      ],
+      "title": "Community 000 Timeline Report",
+      "summary": "Supplied notes document Nexus Timeline React and JS APIs, event interaction, migration to 2.0, time series and heatmap behavior, and Alpha constraints.",
+      "findings": [
+        {
+          "text": "The React Timeline wrapper is imported as the named `Timeline` export from `graph-nexus/react`.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The React Timeline wrapper is imported as the named `Timeline` export from `graph-nexus/react`."
+        },
+        {
+          "text": "The React Timeline `onReady` prop supplies the Timeline instance after creation and is used instead of a component ref.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The React Timeline `onReady` prop receives the Timeline instance after creation and is used instead of a component ref."
+        },
+        {
+          "text": "The React Timeline `data` prop calls `set(data)`, while the `options` prop applies timeline options when their references change.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The React Timeline `data` prop calls `set(data)` and the `options` prop applies timeline options when their references change."
+        },
+        {
+          "text": "`createTimeline(componentDefinition)` creates a Nexus Timeline in the specified DOM element.",
+          "source": "graph-nexus-timeline-js-api",
+          "evidence": "createTimeline(componentDefinition) creates a Nexus Timeline in the specified DOM element."
+        },
+        {
+          "text": "The Timeline `export(options)` method is async, requires `options.type` to be `'png'`, and returns `Promise<ExportResult>` with a blob URL for the exported image.",
+          "source": "graph-nexus-timeline-js-api",
+          "evidence": "export(options) is async and returns Promise<ExportResult> with a blob URL for the exported image; type 'png' is required."
+        },
+        {
+          "text": "`getInRangeItems(options)` returns `{ entities: Object, events: Object }` and its `focus` option defaults to `true`.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The `getInRangeItems(options)` Timeline instance method returns `{ entities: Object, events: Object }`, and its `focus` option defaults to `true`."
+        },
+        {
+          "text": "`ping(id, options)` defaults to `color` `'#909090'`, `mode` `'individual'`, `repeat` 1, `spread` 42, `strokeWidth` 12, and `time` 800.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The `ping(id, options)` Timeline instance method defaults to `color` `'#909090'`, `mode` `'individual'`, `repeat` 1, `spread` 42, `strokeWidth` 12, and `time` 800."
+        },
+        {
+          "text": "`pan(direction, amount)` defaults `amount` to 0.3 and measures pan distance as a multiple of the current timeline range.",
+          "source": "graph-nexus-timeline-react-api",
+          "evidence": "The `pan(direction, amount)` Timeline instance method defaults `amount` to 0.3 and measures pan distance as a multiple of the current timeline range."
+        },
+        {
+          "text": "The default Nexus Timeline event type cannot have a `baseType`.",
+          "source": "graph-nexus-timeline-js-events",
+          "evidence": "The default event type cannot have a baseType."
+        },
+        {
+          "text": "When interacting with an event summary, event handlers receive `targetType` `'eventSummary'` and `eventIds` containing all summarized event ids.",
+          "source": "graph-nexus-timeline-js-events",
+          "evidence": "In event handlers, targetType is 'eventSummary' and eventIds contains all summarized event ids when interacting with an event summary."
+        },
+        {
+          "text": "Event folds are shown by default and can be hidden with `timeline.options({ events: { showEventFolds: false } })`.",
+          "source": "graph-nexus-timeline-js-events",
+          "evidence": "Event folds are shown by default and can be hidden with timeline.options({ events: { showEventFolds: false } })."
+        },
+        {
+          "text": "Nexus Timeline 2.0 removes closed groups and related APIs, including the `expand` event, `expandedRowId`, the `controls` `expand` option, and `targetType` values `'collapse'`, `'expand'`, `'entityGroupMore'`, and `'entityGroupRun'`.",
+          "source": "graph-nexus-timeline-js-migration",
+          "evidence": "Nexus Timeline 2.0 removes closed groups and all related APIs, including the `expand` event, `expandedRowId`, the `expand` option of `controls`, and the `targetType` values 'collapse', 'expand', 'entityGroupMore', and 'entityGroupRun'."
+        },
+        {
+          "text": "Nexus Timeline 2.0 migration lists `showEventFolds` false among presentation defaults, alongside `heatmapThreshold` 100 and `standardRowHeight` 24.",
+          "source": "graph-nexus-timeline-js-migration",
+          "evidence": "Nexus Timeline 2.0 uses presentation defaults including `color` 'entity', `heatmapPadding` true, `heatmapThreshold` 100, `showCircles` false, `showEventFolds` false, `showLines` 'individualEvents', and `standardRowHeight` 24."
+        },
+        {
+          "text": "If scale wrapping is applied, time series charts are hidden.",
+          "source": "graph-nexus-timeline-js-time-series-charts",
+          "evidence": "If scale wrapping is applied, time series charts are hidden."
+        },
+        {
+          "text": "The heatmap view appears when there are more than 100 events in the active range.",
+          "source": "graph-nexus-timeline-js-heatmap",
+          "evidence": "The heatmap view shows when there are more than 100 events in the active range."
+        },
+        {
+          "text": "Alpha features should not be used in production.",
+          "source": "graph-nexus-timeline-js-alpha-beta-features",
+          "evidence": "Alpha features should not be used in production."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 14600,
+        "output_tokens": 7115
+      }
+    },
+    {
+      "id": "community:001",
+      "pages": [
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "site",
+        "graph-nexus",
+        "graph-nexus-installing-installing-graph-nexus",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-basics-chart-basics",
+        "graph-nexus-features-3d-view",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-installing-upgrading",
+        "graph-nexus-best-practices-resizing-components",
+        "graph-nexus-about-security",
+        "graph-nexus-best-practices-obfuscation-requirements",
+        "graph-nexus-installing-graph-nexus-and-typescript",
+        "graph-nexus-installing-importing-graph-nexus",
+        "graph-nexus-features-right-to-left-text"
+      ],
+      "title": "Community 001: Graph Nexus Setup, Dependencies, and TypeScript",
+      "summary": "This community covers Graph Nexus package contents and installation, module/import setup, Webpack and Rollup build constraints, TypeScript support, resizing behavior, obfuscation/security requirements, 3D defaults, and versioning. The notes preserve a conflict: the core package is described as having no runtime dependencies, while the Webpack guide says Nexus includes extra dependencies for map mode and PDF export.",
+      "findings": [
+        {
+          "text": "The `graph-nexus` npm package bundles ES modules, a CommonJS build, a UMD bundle for script tags, TypeScript typings, React/Vue/Angular wrappers, and bundled `assets/`.",
+          "source": "graph-nexus-installing-installing-graph-nexus",
+          "evidence": "The `graph-nexus` package contains ES modules, a CommonJS build, a UMD bundle for script tags, TypeScript typings, React / Vue / Angular wrappers and bundled `assets/`."
+        },
+        {
+          "text": "Core Graph Nexus has no runtime dependencies.",
+          "source": "site",
+          "evidence": "Graph Nexus has no runtime dependencies."
+        },
+        {
+          "text": "Installing the local tarball with `npm install file:./graph-nexus-1.0.0.tgz` adds a `graph-nexus` file dependency entry to `package.json`.",
+          "source": "graph-nexus-installing-installing-graph-nexus",
+          "evidence": "`npm install file:./graph-nexus-1.0.0.tgz` adds a `\"graph-nexus\": \"file:graph-nexus-1.0.0.tgz\"` entry to `package.json`."
+        },
+        {
+          "text": "ES6 imports use the `graph-nexus` module specifier, e.g. `import GraphNexus from 'graph-nexus';`.",
+          "source": "graph-nexus-installing-importing-graph-nexus",
+          "evidence": "Graph Nexus ES6 imports use the 'graph-nexus' module specifier, as in `import GraphNexus from 'graph-nexus';`."
+        },
+        {
+          "text": "Loading `dist/graph-nexus.umd.js` with a script tag defines a global `GraphNexus`.",
+          "source": "graph-nexus-installing-installing-graph-nexus",
+          "evidence": "The UMD bundle `dist/graph-nexus.umd.js` defines a global `GraphNexus` when loaded with a script tag."
+        },
+        {
+          "text": "The Webpack guide installs dev dependencies webpack `^5`, webpack-cli `^4`, html-webpack-plugin `^5`, webpack-dev-server `^4`, and webpack-merge `^5`.",
+          "source": "graph-nexus-installing-using-graph-nexus-with-webpack",
+          "evidence": "The Webpack guide installs webpack@^5, webpack-cli@^4, html-webpack-plugin@^5, webpack-dev-server@^4, and webpack-merge@^5 as dev dependencies."
+        },
+        {
+          "text": "Despite the no-runtime-dependencies claim, Nexus includes extra dependencies for map mode and PDF export.",
+          "source": "graph-nexus-installing-using-graph-nexus-with-webpack",
+          "evidence": "Nexus includes extra dependencies for map mode and PDF export."
+        },
+        {
+          "text": "The Rollup tutorial installs Rollup `^2` via `npm add -D rollup@^2`.",
+          "source": "graph-nexus-installing-using-graph-nexus-with-rollup",
+          "evidence": "The Rollup tutorial installs Rollup with npm add -D rollup@^2."
+        },
+        {
+          "text": "Nexus requires TypeScript 4.2 as the minimum supported version.",
+          "source": "graph-nexus-installing-graph-nexus-and-typescript",
+          "evidence": "The minimum TypeScript version supported by Nexus is TypeScript 4.2."
+        },
+        {
+          "text": "Types can be imported from `graph-nexus` using `import GraphNexus, { Chart, TimeBar } from 'graph-nexus'`.",
+          "source": "graph-nexus-installing-graph-nexus-and-typescript",
+          "evidence": "Types can be imported from the Nexus package using the pattern import GraphNexus, { Chart, TimeBar } from 'graph-nexus'."
+        },
+        {
+          "text": "Nexus will not render into a container with `display: none`, width 0, or height 0.",
+          "source": "graph-nexus-best-practices-resizing-components",
+          "evidence": "A Nexus component will not render to a container if the container's CSS style property has display: none, width = 0 or height = 0."
+        },
+        {
+          "text": "In older Nexus versions, `GraphNexus.setSize` must be called every time the component size needs to change.",
+          "source": "graph-nexus-best-practices-resizing-components",
+          "evidence": "In older Nexus versions, GraphNexus.setSize must be used every time the component size needs to change."
+        },
+        {
+          "text": "Obfuscation requires the final file containing Nexus to be at least 20% larger than the original Nexus library file.",
+          "source": "graph-nexus-best-practices-obfuscation-requirements",
+          "evidence": "The final file containing Nexus must be at least 20% larger than the original Nexus library file."
+        },
+        {
+          "text": "Nexus does not natively send data to remote servers or depend on server-side components.",
+          "source": "graph-nexus-about-security",
+          "evidence": "Nexus does not natively send data to remote servers or depend on server-side components."
+        },
+        {
+          "text": "The `view3d` object options default to `fog: false`, `shading: false`, and `labelMinRadius: 0`.",
+          "source": "graph-nexus-features-3d-view",
+          "evidence": "`view3d` can be an object with `fog` default false, `shading` default false, and `labelMinRadius` default 0."
+        },
+        {
+          "text": "Nexus releases use a `major.minor` version format similar to semantic versioning.",
+          "source": "graph-nexus-installing-upgrading",
+          "evidence": "Nexus releases use a major.minor version format similar to semantic versioning."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 7213,
+        "output_tokens": 11608
+      }
+    },
+    {
+      "id": "community:002",
+      "pages": [
+        "graph-nexus-api-signatures",
+        "graph-nexus-basics-combos",
+        "graph-nexus-basics-map-mode",
+        "graph-nexus-best-practices-asynchronous-javascript",
+        "graph-nexus-features-combos-concepts",
+        "graph-nexus-best-practices-troubleshooting",
+        "graph-nexus-features-aggregate-links",
+        "graph-nexus-about-performance",
+        "graph-nexus-basics-loading-data",
+        "graph-nexus-basics-layout-basics",
+        "graph-nexus-features-graph-engine",
+        "graph-nexus-about-accessibility",
+        "graph-nexus-best-practices-coding-and-testing-tips",
+        "graph-nexus-features-self-links",
+        "examples-aggregatedlinks"
+      ],
+      "title": "Community 002: Data Loading, Combos, and Layouts",
+      "summary": "Documentation facts cover GraphNexus API signatures, JSON data loading, combo hierarchy and defaults, layout defaults, map-mode Leaflet requirements, asynchronous getter/setter behavior, callback deprecation, aggregate and self links, Graph Engine creation, and troubleshooting sizing.",
+      "findings": [
+        {
+          "text": "Nexus accepts chart data only as JSON with a root LinkChart object containing an items array.",
+          "source": "graph-nexus-basics-loading-data",
+          "evidence": "Nexus accepts data only in JSON format, with a root object of type 'LinkChart' containing an items array."
+        },
+        {
+          "text": "chart.load() loads the specified data and deletes any other data from the chart.",
+          "source": "graph-nexus-basics-loading-data",
+          "evidence": "chart.load() loads the specified data and deletes any other data from the chart."
+        },
+        {
+          "text": "GraphNexus.create accepts a string or HTMLElement and returns Promise<Chart>; overloads accept component definitions and arrays and return Promise<Chart | TimeBar | Timeline>.",
+          "source": "graph-nexus-api-signatures",
+          "evidence": "GraphNexus.create accepts a string or HTMLElement and returns Promise<Chart>, with overloads for component definitions and arrays returning Promise<Chart | TimeBar | Timeline>."
+        },
+        {
+          "text": "Methods that return a Promise also accept a trailing callback, for example chart.layout('organic', {}, () => {}).",
+          "source": "graph-nexus-api-signatures",
+          "evidence": "Methods that return a Promise also accept a trailing callback, for example chart.layout('organic', {}, () => {})."
+        },
+        {
+          "text": "Serialized charts containing combos created with parentId cannot be loaded in Nexus versions older than 5.1.",
+          "source": "graph-nexus-basics-combos",
+          "evidence": "Charts with combos created using parentId which are serialized cannot be loaded in Nexus versions older than 5.1."
+        },
+        {
+          "text": "Combos are created in a closed state by default; setting open: true in chart.combo().combine() creates an open combo.",
+          "source": "graph-nexus-basics-combos",
+          "evidence": "Combos are created in a closed state by default; set open: true in chart.combo().combine() to create an open combo."
+        },
+        {
+          "text": "chart.combo().uncombine() moves all child nodes out of a combo only if the combo has no parent.",
+          "source": "graph-nexus-basics-combos",
+          "evidence": "chart.combo().uncombine() moves all child nodes out of a combo only if the combo has no parent."
+        },
+        {
+          "text": "Organic is the default Nexus layout used when no layout is specified for chart.layout() or chart.expand().",
+          "source": "graph-nexus-basics-layout-basics",
+          "evidence": "Organic is the default Nexus layout used when no layout is specified for chart.layout() or chart.expand()."
+        },
+        {
+          "text": "Map mode requires Leaflet.js to be loaded into the page before the map is shown.",
+          "source": "graph-nexus-basics-map-mode",
+          "evidence": "Map mode in Nexus requires Leaflet.js to be loaded into the page before the map is shown."
+        },
+        {
+          "text": "If Leaflet is older than 1.3.4, Nexus throws an exception and does not draw the map.",
+          "source": "graph-nexus-basics-map-mode",
+          "evidence": "Nexus throws an exception and does not draw the map if Leaflet is older than 1.3.4."
+        },
+        {
+          "text": "chart.options(), chart.viewOptions(), chart.map().options(), timebar.options(), and timebar.range() return objects synchronously as getters but return a Promise when used as setters.",
+          "source": "graph-nexus-best-practices-asynchronous-javascript",
+          "evidence": "chart.options(), chart.viewOptions(), chart.map().options(), timebar.options(), and timebar.range() return objects synchronously as getters but return a Promise when used as setters."
+        },
+        {
+          "text": "In Nexus 7.0, Nexus was promisified by default and callbacks were deprecated, though callbacks remain usable for the full Nexus 7.x lifecycle and GraphNexus.callbacks() recreates the callback wrapper.",
+          "source": "graph-nexus-best-practices-asynchronous-javascript",
+          "evidence": "In Nexus 7.0, Nexus was promisified by default and callbacks were deprecated, though callbacks remain usable for the full Nexus 7.x lifecycle and GraphNexus.callbacks() recreates the callback wrapper."
+        },
+        {
+          "text": "chart.serialize ignores link aggregation; save the aggregateLinks options and link-aggregation handler to reapply aggregation after loading.",
+          "source": "graph-nexus-features-aggregate-links",
+          "evidence": "chart.serialize ignores link aggregation; save the aggregateLinks options and link-aggregation handler to reapply aggregation after loading."
+        },
+        {
+          "text": "Self links are disabled by default, and Nexus discards them if they are loaded onto a chart.",
+          "source": "graph-nexus-features-self-links",
+          "evidence": "Self links are disabled by default, and Nexus discards them if they are loaded onto a chart."
+        },
+        {
+          "text": "GraphNexus.getGraphEngine() creates a Graph Engine instance.",
+          "source": "graph-nexus-features-graph-engine",
+          "evidence": "GraphNexus.getGraphEngine() creates a Graph Engine instance."
+        },
+        {
+          "text": "Use GraphNexus.setSize to resize the Nexus component instead of setting its width or height via the DOM or jQuery.",
+          "source": "graph-nexus-best-practices-troubleshooting",
+          "evidence": "Use GraphNexus.setSize to resize the Nexus component instead of setting its width or height via the DOM or jQuery."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 6680,
+        "output_tokens": 11427
+      }
+    },
+    {
+      "id": "community:003",
+      "pages": [
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-react",
+        "graph-nexus-installing-using-graph-nexus-with-angular",
+        "graph-nexus-installing-using-graph-nexus-with-vue",
+        "graph-nexus-integrations-angular-reference",
+        "graph-nexus-integrations-react-reference",
+        "graph-nexus-integrations-vue-reference",
+        "graph-nexus-timeline-js-graph-nexus-integration",
+        "graph-nexus-basics-events-basics",
+        "graph-nexus-basics-time-bar",
+        "graph-nexus-timeline-react-graph-nexus-integration",
+        "graph-nexus-features-node-and-combo-styling",
+        "graph-nexus-integrations-neo4j-tutorial",
+        "graph-nexus-about-deprecation-process"
+      ],
+      "title": "Nexus Framework and Integration Facts",
+      "summary": "Selected documentation facts on GraphNexus API defaults, React/Angular/Vue requirements, events, time bar, timeline integration, node styling, Neo4j, and deprecation.",
+      "findings": [
+        {
+          "text": "GraphNexus is the entry point for creating components and global helpers.",
+          "source": "graph-nexus-api",
+          "evidence": "GraphNexus is the entry point for creating components and global helpers."
+        },
+        {
+          "text": "Chart.layout.options.consistent defaults to true.",
+          "source": "graph-nexus-api",
+          "evidence": "Chart.layout.options.consistent defaults to true."
+        },
+        {
+          "text": "Using Nexus with React requires a current Node.js LTS, checked with node -v.",
+          "source": "graph-nexus-installing-using-graph-nexus-with-react",
+          "evidence": "Using Nexus with React requires a current Node.js LTS, checked with node -v."
+        },
+        {
+          "text": "The Nexus Chart component fills its parent, so the parent or its className must define a height.",
+          "source": "graph-nexus-installing-using-graph-nexus-with-react",
+          "evidence": "The Nexus Chart component fills its parent, so the parent or its className must define a height."
+        },
+        {
+          "text": "The Angular components are standalone components for Angular 15 and later, which is an optional peer dependency of graph-nexus.",
+          "source": "graph-nexus-integrations-angular-reference",
+          "evidence": "The Angular components are standalone components for Angular 15 and later, which is an optional peer dependency of graph-nexus."
+        },
+        {
+          "text": "The Angular components do not lay out data automatically; call chart.layout() in the ready handler, or supply positions in the data.",
+          "source": "graph-nexus-integrations-angular-reference",
+          "evidence": "The Angular components do not lay out data automatically; call chart.layout() in the ready handler, or supply positions in the data."
+        },
+        {
+          "text": "Vue 3 is an optional peer dependency of graph-nexus.",
+          "source": "graph-nexus-integrations-vue-reference",
+          "evidence": "Vue 3 is an optional peer dependency of graph-nexus."
+        },
+        {
+          "text": "The data prop defaults to null and is loaded on mount and reloaded with load() when the prop changes.",
+          "source": "graph-nexus-integrations-vue-reference",
+          "evidence": "The data prop defaults to null and is loaded on mount and reloaded with load() when the prop changes."
+        },
+        {
+          "text": "Nexus chart.on() and timebar.on() attach event handler functions to chart and time bar events.",
+          "source": "graph-nexus-basics-events-basics",
+          "evidence": "Nexus chart.on() and timebar.on() attach event handler functions to chart and time bar events."
+        },
+        {
+          "text": "In Nexus on() events, click fires after pointer-up and selection happens after click, so chart.selection() should not be called inside the click handler.",
+          "source": "graph-nexus-basics-events-basics",
+          "evidence": "In Nexus on() events, click fires after pointer-up and selection happens after click, so chart.selection() should not be called inside the click handler."
+        },
+        {
+          "text": "To filter the chart when the time bar range changes, listen to timebar.on('change') and call chart.filter(timebar.inRange, { animate: false, type: 'link' }, callback).",
+          "source": "graph-nexus-basics-time-bar",
+          "evidence": "To filter the chart when the time bar range changes, listen to timebar.on('change') and call chart.filter(timebar.inRange, { animate: false, type: 'link' }, callback)."
+        },
+        {
+          "text": "There is no one standard way to integrate Nexus Timeline with a chart; it depends on the data model and desired interaction patterns.",
+          "source": "graph-nexus-timeline-js-graph-nexus-integration",
+          "evidence": "There is no one standard way to integrate Nexus Timeline with a chart; it depends on the data model and desired interaction patterns."
+        },
+        {
+          "text": "Nexus nodes are drawn as circles with a default diameter of 56.",
+          "source": "graph-nexus-features-node-and-combo-styling",
+          "evidence": "Nexus nodes are drawn as circles with a default diameter of 56."
+        },
+        {
+          "text": "Nexus gives at least six months notice before a deprecated item becomes unsupported.",
+          "source": "graph-nexus-about-deprecation-process",
+          "evidence": "Nexus gives at least six months notice before a deprecated item becomes unsupported."
+        },
+        {
+          "text": "The graph-nexus/react Chart and TimeBar are function components built on hooks and require React 17 or later.",
+          "source": "graph-nexus-integrations-react-reference",
+          "evidence": "The graph-nexus/react Chart and TimeBar are function components built on hooks and require React 17 or later."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 6361,
+        "output_tokens": 5283
+      }
+    },
+    {
+      "id": "community:004",
+      "pages": [
+        "examples-centrality",
+        "examples",
+        "examples-view3d",
+        "examples-suppliernetwork",
+        "graph-nexus-features-graph-centrality",
+        "examples-chronograph",
+        "examples-shipmentlanes",
+        "examples-teammessages",
+        "examples-incidenttimeline",
+        "examples-paymentsinvestigation",
+        "examples-projecttimeline",
+        "examples-servicemap"
+      ],
+      "title": "Community 004: Graph Nexus examples and centrality",
+      "summary": "Factual notes on Graph Nexus example apps, timeline filtering and event interactions, 3D and supplier examples, and centrality API behavior.",
+      "findings": [
+        {
+          "text": "The Transaction network analysis example covers a quarter of bank transfers and can size accounts by degree, closeness, betweenness or PageRank.",
+          "source": "examples",
+          "evidence": "The Transaction network analysis example covers a quarter of bank transfers and can size accounts by degree, closeness, betweenness or PageRank."
+        },
+        {
+          "text": "Clicking an account in the Transaction network analysis example shows who it pays and who pays it, with direct transfers listed.",
+          "source": "examples-centrality",
+          "evidence": "Clicking an account in the Transaction network analysis example shows who it pays and who pays it, with direct transfers listed."
+        },
+        {
+          "text": "The Transaction network analysis example can size accounts by Degree, Closeness, Betweenness, PageRank, or EigenCentrality.",
+          "source": "examples-centrality",
+          "evidence": "The Transaction network analysis example can size accounts by Degree, Closeness, Betweenness, PageRank, or EigenCentrality."
+        },
+        {
+          "text": "The 3D data centre example lists 3D layouts Organic, Hierarchy, Sequential, Radial, Lens, and Structural.",
+          "source": "examples-view3d",
+          "evidence": "The 3D data centre example lists 3D layouts Organic, Hierarchy, Sequential, Radial, Lens, and Structural."
+        },
+        {
+          "text": "The Supplier network example includes Nexa Devices and 43 suppliers across four tiers and eight countries.",
+          "source": "examples-suppliernetwork",
+          "evidence": "The Supplier network example includes Nexa Devices and 43 suppliers across four tiers and eight countries."
+        },
+        {
+          "text": "Nexus calculates degree centrality on a directed graph where links of any direction are included using direction:'any'.",
+          "source": "graph-nexus-features-graph-centrality",
+          "evidence": "Nexus calculates degree centrality on a directed graph where links of any direction are included using direction:'any'."
+        },
+        {
+          "text": "Nexus calculates betweenness centrality on a directed graph where link directions influence calculations using directed:true.",
+          "source": "graph-nexus-features-graph-centrality",
+          "evidence": "Nexus calculates betweenness centrality on a directed graph where link directions influence calculations using directed:true."
+        },
+        {
+          "text": "For graphs made from more than one connected component, closeness takes the reciprocal of each possible path and then sums the values.",
+          "source": "graph-nexus-features-graph-centrality",
+          "evidence": "For graphs made from more than one connected component, closeness takes the reciprocal of each possible path and then sums the values."
+        },
+        {
+          "text": "In a graph with multiple disconnected components, eigencentrality is calculated separately on each component and the sum of eigencentrality values in each component equals the number of nodes in that component.",
+          "source": "graph-nexus-features-graph-centrality",
+          "evidence": "In a graph with multiple disconnected components, eigencentrality is calculated separately on each component and the sum of eigencentrality values in each component equals the number of nodes in that component."
+        },
+        {
+          "text": "Zooming the timeline filters the chart in the example.",
+          "source": "examples-chronograph",
+          "evidence": "Zooming the timeline filters the chart in the example."
+        },
+        {
+          "text": "Shipment lanes shows road shipments as grey links, sea shipments as teal links, and air shipments as orange dashed links.",
+          "source": "examples-shipmentlanes",
+          "evidence": "Shipment lanes shows road shipments as grey links, sea shipments as teal links, and air shipments as orange dashed links."
+        },
+        {
+          "text": "The Launch week messages example filters the chart by zooming the timeline.",
+          "source": "examples-teammessages",
+          "evidence": "The Launch week messages example filters the chart by zooming the timeline."
+        },
+        {
+          "text": "The Production week example includes Deploy, Incident and Maintenance event categories.",
+          "source": "examples-incidenttimeline",
+          "evidence": "The Production week example includes Deploy, Incident and Maintenance event categories."
+        },
+        {
+          "text": "In Case 2026-031, zooming or panning the timeline filters the network.",
+          "source": "examples-paymentsinvestigation",
+          "evidence": "In Case 2026-031, zooming or panning the timeline filters the network."
+        },
+        {
+          "text": "The example depicts a whole project timeline built from tasks and hand-offs.",
+          "source": "examples-projecttimeline",
+          "evidence": "The example depicts a whole project timeline built from tasks and hand-offs."
+        },
+        {
+          "text": "In the Checkout platform example, each card is a single Nexus node.",
+          "source": "examples-servicemap",
+          "evidence": "In the Checkout platform example, each card is a single Nexus node."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 2932,
+        "output_tokens": 8608
+      }
+    },
+    {
+      "id": "community:005",
+      "pages": [
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-features-fonts-and-font-icons",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-integrations-webgl",
+        "graph-nexus-best-practices-cross-origin-images-cors",
+        "graph-nexus-timeline-js-font-icons",
+        "graph-nexus-timeline-react-font-icons",
+        "graph-nexus-basics-architecture",
+        "examples-advancednodestyles",
+        "graph-nexus-best-practices-image-formats"
+      ],
+      "title": "Community 005: Nexus styling, export and rendering",
+      "summary": "Community 005 documentation covers Nexus PDF and image export, chart.export() beta behavior, font and font-icon configuration, WebGL defaults and limitations, CORS image blocking, and Nexus Timeline font-loading requirements.",
+      "findings": [
+        {
+          "text": "Nexus exports charts to PDF in vector quality with chart.export().",
+          "source": "graph-nexus-features-pdf-export",
+          "evidence": "Nexus exports charts to PDF in vector quality with chart.export()."
+        },
+        {
+          "text": "The chart.export() extents option defaults to 'view'; 'chart' exports the whole chart.",
+          "source": "graph-nexus-features-pdf-export",
+          "evidence": "The chart.export() extents option defaults to 'view'; 'chart' exports the whole chart."
+        },
+        {
+          "text": "The chart.export() fitTo option sets the single-page PDF size: unset uses the on-screen chart size, an object sets width and/or height, and 'page' selects A4 portrait 595 x 842 points.",
+          "source": "graph-nexus-features-pdf-export",
+          "evidence": "The chart.export() fitTo option sets the single-page PDF size: unset uses the on-screen chart size, an object sets width and/or height, and 'page' selects A4 portrait 595 x 842 points."
+        },
+        {
+          "text": "PDF export uses standard PDF fonts Helvetica and Helvetica-Bold without embedding font files, writes characters outside Latin-1 as '?', and font icons and right-to-left text are subject to the same limit.",
+          "source": "graph-nexus-features-pdf-export",
+          "evidence": "PDF export uses standard PDF fonts Helvetica and Helvetica-Bold without embedding font files, writes characters outside Latin-1 as '?', and font icons and right-to-left text are subject to the same limit."
+        },
+        {
+          "text": "Nexus uses 'sans-serif' as its default font family.",
+          "source": "graph-nexus-features-fonts-and-font-icons",
+          "evidence": "Nexus uses 'sans-serif' as its default font family."
+        },
+        {
+          "text": "The ff property sets a font family for a Nexus node, link, label, or glyph.",
+          "source": "graph-nexus-features-fonts-and-font-icons",
+          "evidence": "The ff property sets a font family for a Nexus node, link, label, or glyph."
+        },
+        {
+          "text": "A Nexus font icon is added by passing a Unicode value to the t property of the fi property of a node or glyph.",
+          "source": "graph-nexus-features-fonts-and-font-icons",
+          "evidence": "A Nexus font icon is added by passing a Unicode value to the t property of the fi property of a node or glyph."
+        },
+        {
+          "text": "Unless an item sets ff explicitly, Nexus renders its font icon from the family specified in the IconFontFamily option.",
+          "source": "graph-nexus-features-fonts-and-font-icons",
+          "evidence": "Unless an item sets ff explicitly, Nexus renders its font icon from the family specified in the IconFontFamily option."
+        },
+        {
+          "text": "The chart.export() function is currently in beta.",
+          "source": "graph-nexus-features-chart-export",
+          "evidence": "The chart.export() function is currently in beta."
+        },
+        {
+          "text": "In map mode, chart.export() ignores extents and fitTo, and output size always matches the on-screen view size.",
+          "source": "graph-nexus-features-chart-export",
+          "evidence": "In map mode, chart.export() ignores extents and fitTo, and output size always matches the on-screen view size."
+        },
+        {
+          "text": "SVG export with custom fonts or font icons requires the fonts option to embed .woff or .ttf files indexed by font name.",
+          "source": "graph-nexus-features-chart-export",
+          "evidence": "SVG export with custom fonts or font icons requires the fonts option to embed .woff or .ttf files indexed by font name."
+        },
+        {
+          "text": "Nexus 3.5 and later use WebGL by default, and hardware acceleration must be enabled in browser settings.",
+          "source": "graph-nexus-integrations-webgl",
+          "evidence": "Nexus 3.5 and later use WebGL by default, and hardware acceleration must be enabled in browser settings."
+        },
+        {
+          "text": "To switch off WebGL, call GraphNexus.mode(\"canvas\") before creating a chart.",
+          "source": "graph-nexus-integrations-webgl",
+          "evidence": "To switch off WebGL, call GraphNexus.mode(\"canvas\") before creating a chart."
+        },
+        {
+          "text": "Some languages are not supported by the WebGL renderer, including Bangla/Bengali, Burmese, Gujarati, Hindi, Kannada, Khmer, Lao, Malayalam, Marathi, Nepali, Odia, Punjabi, Sylheti, Tamil, Telugu, Thai and Urdu.",
+          "source": "graph-nexus-integrations-webgl",
+          "evidence": "Some languages are not supported by the WebGL renderer, including Bangla/Bengali, Burmese, Gujarati, Hindi, Kannada, Khmer, Lao, Malayalam, Marathi, Nepali, Odia, Punjabi, Sylheti, Tamil, Telugu, Thai and Urdu."
+        },
+        {
+          "text": "Images from different origins are blocked by the same-origin policy and will not appear on the chart, in chart.toDataURL() screenshots, or in chart.export() output.",
+          "source": "graph-nexus-best-practices-cross-origin-images-cors",
+          "evidence": "Images from different origins are blocked by the same-origin policy and will not appear on the chart, in chart.toDataURL() screenshots, or in chart.export() output."
+        },
+        {
+          "text": "The documented loading pattern calls `document.fonts.load(fontAwesomeSolid)` and then `document.fonts.ready.then()` before `createTimeline('my-timeline')` and `timeline.set({ entities, events })`.",
+          "source": "graph-nexus-timeline-js-font-icons",
+          "evidence": "The documented loading pattern calls `document.fonts.load(fontAwesomeSolid)` and then `document.fonts.ready.then()` before `createTimeline('my-timeline')` and `timeline.set({ entities, events })`."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 4369,
+        "output_tokens": 8096
+      }
+    },
+    {
+      "id": "community:006",
+      "pages": [
+        "graph-nexus-timeline-js-time-zones",
+        "graph-nexus-features-time-zones",
+        "graph-nexus-timeline-react-time-zones",
+        "graph-nexus-timeline-js-handling-time",
+        "graph-nexus-timeline-react-handling-time"
+      ],
+      "title": "Nexus Timeline Time and Time Zones",
+      "summary": "Nexus Timeline documentation notes on time-zone display behavior, conversion guidance, item.dt and timebar APIs, timeNanoseconds, resolution limits, and fallback warnings.",
+      "findings": [
+        {
+          "text": "Nexus Timeline has no built-in time-zone management and renders dates exactly as they are supplied.",
+          "source": "graph-nexus-timeline-js-time-zones",
+          "evidence": "Nexus Timeline has no built-in functionality to manage time zones and displays dates exactly as they are passed in."
+        },
+        {
+          "text": "JavaScript Date parsing treats most input formats as local time, while single dateStrings with a declared time zone and millisecond numbers are treated as UTC.",
+          "source": "graph-nexus-timeline-js-time-zones",
+          "evidence": "The JavaScript Date constructor treats most input formats as local time; single dateStrings with a declared time zone and millisecond numbers use UTC."
+        },
+        {
+          "text": "Numeric timeline values are interpreted as milliseconds since 1970-01-01 00:00:00 UTC and are displayed in UTC.",
+          "source": "graph-nexus-timeline-js-time-zones",
+          "evidence": "Nexus Timeline interprets numbers as time in milliseconds since January 1, 1970, 00:00:00 UTC and displays them in UTC."
+        },
+        {
+          "text": "Dates returned by the timeline API are local-time values.",
+          "source": "graph-nexus-timeline-js-time-zones",
+          "evidence": "Dates returned by the timeline API are in local time."
+        },
+        {
+          "text": "For local-time display, Nexus recommends converting UTC to local time on the server with a library such as Moment.js, then assigning item.dt = new Date(data.time).",
+          "source": "graph-nexus-features-time-zones",
+          "evidence": "For local time display, Nexus recommends converting UTC to local time on the server before sending data, using a library such as Moment.js, then assigning item.dt = new Date(data.time)."
+        },
+        {
+          "text": "The time bar shows a dt date literally as seen, meaning in UTC.",
+          "source": "graph-nexus-features-time-zones",
+          "evidence": "The time bar displays a dt date 'as seen', meaning in UTC."
+        },
+        {
+          "text": "When calling timebar.getIds and timebar.range, use milliseconds to avoid unwanted time-zone conversions.",
+          "source": "graph-nexus-features-time-zones",
+          "evidence": "Nexus recommends using milliseconds when calling timebar.getIds and timebar.range to avoid unwanted time zone conversions."
+        },
+        {
+          "text": "Date ranges from the time bar 'click', 'hover', and 'pointer-down' events, or from timebar.range() used as a getter, are in local time.",
+          "source": "graph-nexus-features-time-zones",
+          "evidence": "Date ranges returned by time bar API 'click', 'hover' and 'pointer-down' events or by timebar.range() as a getter are in local time."
+        },
+        {
+          "text": "Most browsers cannot change time-zone rules, so UTC conversion can be incorrect.",
+          "source": "graph-nexus-features-time-zones",
+          "evidence": "Most browsers do not allow changes to time zone rules, so UTC conversion may be incorrect."
+        },
+        {
+          "text": "Nexus Timeline requires each dataset's time values to be converted to a Date object or a millisecond number.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "Nexus Timeline requires each dataset's time values to be converted into a Date object or a millisecond number."
+        },
+        {
+          "text": "Nexus Timeline always returns dates as Date objects.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "Nexus Timeline always returns dates as Date objects."
+        },
+        {
+          "text": "Nanoseconds can be assigned via the `timeNanoseconds` property alongside the `time` property.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "Nexus Timeline data can assign nanoseconds through the `timeNanoseconds` property alongside the `time` property."
+        },
+        {
+          "text": "Millisecond resolution is limited to 00:00 1 January 1970 UTC ± 100,000,000 days, approximately 547,945 years.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "The millisecond resolution range limit is 00:00 1 January 1970 UTC ± 100,000,000 days, approximately 547,945 years."
+        },
+        {
+          "text": "Microsecond resolution is limited to a chosen midway point in the data ± 253 microseconds, approximately 570 years.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "The microsecond resolution range limit is a chosen midway point in the data ± 253 microseconds, approximately 570 years."
+        },
+        {
+          "text": "Nanosecond resolution is limited to a chosen midway point in the data ± 253 nanoseconds, approximately 208 days.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "The nanosecond resolution range limit is a chosen midway point in the data ± 253 nanoseconds, approximately 208 days."
+        },
+        {
+          "text": "If the time range exceeds a resolution's limits, Nexus Timeline falls back to the next best resolution; fallbacks are reported in the developer console by default, and setting `showWarnings` to `false` hides these warnings.",
+          "source": "graph-nexus-timeline-js-handling-time",
+          "evidence": "If the time range exceeds a resolution's limits, Nexus Timeline uses the next best resolution, and resolution fallbacks are reported in the developer console by default; setting `showWarnings` to `false` hides these warnings."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 2438,
+        "output_tokens": 9266
+      }
+    },
+    {
+      "id": "community:007",
+      "pages": [
+        "graph-nexus-timeline-js-architecture",
+        "graph-nexus-timeline-react-architecture"
+      ],
+      "title": "Community 007: Nexus Timeline/Graph Nexus",
+      "summary": "Documentation facts describe Nexus Timeline and Graph Nexus as browser-only, dependency-free ES-module software with optional React and TypeScript support, no remote data transfers or user tracking, and pre-release API, rendering, and interaction testing.",
+      "findings": [
+        {
+          "text": "Nexus Timeline performs no native data transfers to remote servers and has no server-side dependencies.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Nexus Timeline has no native data transfers with remote servers or server-side dependencies."
+        },
+        {
+          "text": "Nexus Timeline does not track user data or store persistent data in local storage.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Nexus Timeline does not track user data or store persistent data in local storage."
+        },
+        {
+          "text": "Nexus Timeline runs entirely in the browser with standard JavaScript and has no plug-in or extension requirements.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Nexus Timeline runs entirely in the browser using standard JavaScript and requires no plug-ins or extensions."
+        },
+        {
+          "text": "Nexus Timeline source modules are readable ES modules, while release bundles may be minified.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Nexus Timeline source modules are readable ES modules, while release bundles may be minified."
+        },
+        {
+          "text": "Nexus Timeline adds nothing to the global scope and does not pollute prototypes.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Nexus Timeline adds nothing to the global scope and does not pollute prototypes."
+        },
+        {
+          "text": "Graph Nexus is implemented in dependency-free JavaScript ES modules and bundled with esbuild.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Graph Nexus is implemented in dependency-free JavaScript ES modules and bundled with esbuild."
+        },
+        {
+          "text": "The optional React wrapper requires React 17 or newer and is installed with npm install react graph-nexus.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "The optional React wrapper requires React 17 or newer and is installed with npm install react graph-nexus."
+        },
+        {
+          "text": "Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts."
+        },
+        {
+          "text": "TypeScript types are available automatically from the graph-nexus package.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "TypeScript types are available automatically from the graph-nexus package."
+        },
+        {
+          "text": "Graph Nexus tests its public APIs, rendering, and interactions before release.",
+          "source": "graph-nexus-timeline-js-architecture",
+          "evidence": "Graph Nexus tests its public APIs, rendering, and interactions before release."
+        },
+        {
+          "text": "Nexus Timeline is described as a low-risk, highly secure JavaScript library.",
+          "source": "graph-nexus-timeline-react-architecture",
+          "evidence": "Nexus Timeline is a low-risk, highly secure JavaScript library."
+        },
+        {
+          "text": "The optional Timeline wrapper supports React 17 or newer.",
+          "source": "graph-nexus-timeline-react-architecture",
+          "evidence": "The optional Timeline wrapper supports React 17 or newer."
+        },
+        {
+          "text": "The optional Timeline React wrapper is installed with npm install react graph-nexus.",
+          "source": "graph-nexus-timeline-react-architecture",
+          "evidence": "The optional Timeline React wrapper is installed with npm install react graph-nexus."
+        },
+        {
+          "text": "Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts, and types are available from graph-nexus.",
+          "source": "graph-nexus-timeline-react-architecture",
+          "evidence": "Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts, and types are available from graph-nexus."
+        },
+        {
+          "text": "Nexus Timeline does not track user data or persist data on local storage.",
+          "source": "graph-nexus-timeline-react-architecture",
+          "evidence": "Nexus Timeline does not track user data or persist data on local storage."
+        }
+      ],
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 945,
+        "output_tokens": 2584
+      }
+    }
+  ],
+  "model": "chib/deepseek-v4.1-flash",
+  "complete": true
+}

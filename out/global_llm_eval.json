@@ -1,0 +1,252 @@
+{
+  "model": "chib/deepseek-v4.1-flash",
+  "method": "LLM community reports + rated map-reduce",
+  "baseline_sha256": "e02085c104705558a2973522714dbfbaeebf7c4304eea0f296b718cfa38e5fc4",
+  "rows": [
+    {
+      "id": "q07",
+      "type": "aggregation",
+      "system": "global_map_reduce",
+      "answer": "Only betweenness centrality takes link direction into account, using `directed:true` [graph-nexus-features-graph-centrality]. Eigencentrality ignores link direction [graph-nexus-features-graph-centrality]. Closeness centrality ignores direction by including links of any direction with `direction:'any'` [graph-nexus-features-graph-centrality]. Degree centrality also ignores direction by including links of any direction with `direction:'any'` [graph-nexus-features-graph-centrality].",
+      "pages": [
+        "graph-nexus-features-graph-centrality"
+      ],
+      "recall": 1.0,
+      "score": 0.5,
+      "reason": "It correctly notes betweenness uses `directed:true` and eigencentrality ignores direction, but it omits PageRank (which the reference says uses direction) and falsely claims only betweenness takes direction into account, while adding unverified closeness/degree claims.",
+      "error": null,
+      "latency_s": 18.63,
+      "llm_seconds": 18.55,
+      "calls": 9,
+      "input_tokens": 17022,
+      "output_tokens": 1849,
+      "cost_usd": 0.0,
+      "price": {
+        "strong": [
+          0.0,
+          0.0
+        ],
+        "fast": [
+          0.0,
+          0.0
+        ]
+      },
+      "steps": null,
+      "trace": null,
+      "sufficient": null,
+      "subgraph": null,
+      "context_tokens": 286,
+      "map_trace": [
+        {
+          "community": "community:000",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:001",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:002",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:003",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:004",
+          "valid_response": true,
+          "points": [
+            {
+              "text": "Betweenness centrality takes link direction into account: on a directed graph, link directions influence calculations using directed:true.",
+              "source": "graph-nexus-features-graph-centrality",
+              "evidence": "Nexus calculates betweenness centrality on a directed graph where link directions influence calculations using directed:true.",
+              "score": 100.0,
+              "community": "community:004"
+            },
+            {
+              "text": "Degree centrality ignores link direction: on a directed graph, links of any direction are included using direction:'any'.",
+              "source": "graph-nexus-features-graph-centrality",
+              "evidence": "Nexus calculates degree centrality on a directed graph where links of any direction are included using direction:'any'.",
+              "score": 95.0,
+              "community": "community:004"
+            },
+            {
+              "text": "Closeness centrality ignores link direction: on a directed graph, links of any direction are included using direction:'any'.",
+              "source": "graph-nexus-features-graph-centrality",
+              "evidence": "Nexus calculates closeness centrality on a directed graph where links of any direction are included using direction:'any'.",
+              "score": 95.0,
+              "community": "community:004"
+            },
+            {
+              "text": "Eigencentrality ignores link direction: link direction does not affect eigencentrality calculations.",
+              "source": "graph-nexus-features-graph-centrality",
+              "evidence": "Link direction does not affect eigencentrality calculations.",
+              "score": 100.0,
+              "community": "community:004"
+            }
+          ]
+        },
+        {
+          "community": "community:005",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:006",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:007",
+          "valid_response": true,
+          "points": []
+        }
+      ],
+      "communities": 8,
+      "invalid_map_responses": 0
+    },
+    {
+      "id": "q21",
+      "type": "aggregation",
+      "system": "global_map_reduce",
+      "answer": "The WebGL renderer does not support languages including Bangla/Bengali, Burmese, Gujarati, Hindi, Kannada, Khmer, Lao, Malayalam, Marathi, Nepali, Odia, Punjabi, Sylheti, Tamil, Telugu, Thai, and Urdu. [graph-nexus-integrations-webgl]",
+      "pages": [
+        "graph-nexus-integrations-webgl"
+      ],
+      "recall": 1.0,
+      "score": 1.0,
+      "reason": "The answer lists the full set of unsupported languages from the reference, well beyond the required five, with no contradictions.",
+      "error": null,
+      "latency_s": 18.94,
+      "llm_seconds": 18.87,
+      "calls": 9,
+      "input_tokens": 15023,
+      "output_tokens": 1265,
+      "cost_usd": 0.0,
+      "price": {
+        "strong": [
+          0.0,
+          0.0
+        ],
+        "fast": [
+          0.0,
+          0.0
+        ]
+      },
+      "steps": null,
+      "trace": null,
+      "sufficient": null,
+      "subgraph": null,
+      "context_tokens": 115,
+      "map_trace": [
+        {
+          "community": "community:000",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:001",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:002",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:003",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:004",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:005",
+          "valid_response": true,
+          "points": [
+            {
+              "text": "The WebGL renderer does not support languages including Bangla/Bengali, Burmese, Gujarati, Hindi, Kannada, Khmer, Lao, Malayalam, Marathi, Nepali, Odia, Punjabi, Sylheti, Tamil, Telugu, Thai, and Urdu.",
+              "source": "graph-nexus-integrations-webgl",
+              "evidence": "Some languages are not supported by the WebGL renderer, including Bangla/Bengali, Burmese, Gujarati, Hindi, Kannada, Khmer, Lao, Malayalam, Marathi, Nepali, Odia, Punjabi, Sylheti, Tamil, Telugu, Thai and Urdu.",
+              "score": 100.0,
+              "community": "community:005"
+            }
+          ]
+        },
+        {
+          "community": "community:006",
+          "valid_response": true,
+          "points": []
+        },
+        {
+          "community": "community:007",
+          "valid_response": true,
+          "points": []
+        }
+      ],
+      "communities": 8,
+      "invalid_map_responses": 0
+    }
+  ],
+  "index_usage": [
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 14600,
+      "output_tokens": 7115
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 7213,
+      "output_tokens": 11608
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 6680,
+      "output_tokens": 11427
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 6361,
+      "output_tokens": 5283
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 2932,
+      "output_tokens": 8608
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 4369,
+      "output_tokens": 8096
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 2438,
+      "output_tokens": 9266
+    },
+    {
+      "calls": 1,
+      "cached_calls": 0,
+      "input_tokens": 945,
+      "output_tokens": 2584
+    }
+  ],
+  "api_attempts_this_run": 28,
+  "baseline_unchanged": true
+}

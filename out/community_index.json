@@ -1,0 +1,182 @@
+{
+  "method": "Louvain page projection + extractive summaries of LLM notes",
+  "seed": 17,
+  "pages": 110,
+  "communities": [
+    {
+      "id": "community:000",
+      "title": "Community 000: timeline-component, events-interaction, frameworks",
+      "pages": [
+        "graph-nexus-timeline-react-api",
+        "graph-nexus-timeline-js-api",
+        "graph-nexus-timeline-react-docs",
+        "graph-nexus-timeline-js-docs",
+        "graph-nexus-timeline-js-timeline-basics",
+        "graph-nexus-timeline-react-events",
+        "graph-nexus-timeline-react-timeline-basics",
+        "graph-nexus-timeline-js-events",
+        "graph-nexus-timeline-js-time-series-charts",
+        "graph-nexus-timeline-react-getting-started",
+        "graph-nexus-timeline-react-accessibility",
+        "graph-nexus-timeline-react-markers",
+        "graph-nexus-timeline-js-heatmap",
+        "graph-nexus-timeline-js-migration",
+        "graph-nexus-timeline-react-handling-events",
+        "graph-nexus-timeline-js-entities",
+        "graph-nexus-timeline-js-scales",
+        "graph-nexus-timeline-react-heatmap",
+        "graph-nexus-timeline-react-entities",
+        "graph-nexus-timeline-react-export",
+        "graph-nexus-timeline-react-time-series-charts",
+        "graph-nexus-timeline-react-scales",
+        "graph-nexus-timeline-react-instance-methods",
+        "graph-nexus-timeline-js-accessibility",
+        "graph-nexus-timeline-js-getting-started",
+        "graph-nexus-timeline-js-markers",
+        "graph-nexus-timeline-js-export",
+        "graph-nexus-timeline-react-state-management",
+        "graph-nexus-timeline-js-handling-data",
+        "graph-nexus-timeline-js-handling-events",
+        "graph-nexus-about-alpha-beta-features",
+        "graph-nexus-timeline-js-alpha-beta-features",
+        "graph-nexus-timeline-js-updating-data",
+        "graph-nexus-timeline-js-updating",
+        "graph-nexus-timeline-react-migration",
+        "graph-nexus-timeline-js-obfuscation-requirements"
+      ],
+      "facts": 24,
+      "text": "Community 000: timeline-component, events-interaction, frameworks\n36 source pages.\n- The React Timeline wrapper is imported as the named `Timeline` export from `graph-nexus/react`. [graph-nexus-timeline-react-api]\n- createTimeline(componentDefinition) creates a Nexus Timeline in the specified DOM element. [graph-nexus-timeline-js-api]\n- The Timeline is the timeline visualization component included in Graph Nexus. [graph-nexus-timeline-react-docs]\n- Nexus Timeline is a JavaScript library that lets you add Timeline components to web applications. [graph-nexus-timeline-js-timeline-basics]\n- Nexus Timeline events can be styled and customized with properties on the `Event` object, including `color` and `lineWidth`. [graph-nexus-timeline-react-events]\n- Events can be styled with properties in the Event object, such as color and lineWidth. [graph-nexus-timeline-js-events]\n- Time series charts share the timeline's scale, aligning data points with the events displayed in the timeline. [graph-nexus-timeline-js-time-series-charts]\n- Nexus Timeline is a JavaScript library for building time-based visualizations. [graph-nexus-timeline-react-getting-started]\n- Nexus Timeline documentation references W3C's Web Content Accessibility Guidelines 2.1 as an acceptable standard. [graph-nexus-timeline-react-accessibility]\n- Markers flag a specific time or time range with a line that vertically crosses all visible entities on the timeline. [graph-nexus-timeline-react-markers]\n- The heatmap view shows when there are more than 100 events in the active range. [graph-nexus-timeline-js-heatmap]\n- Nexus Timeline 2.0 uses a new lens to visualize and examine large datasets. [graph-nexus-timeline-js-migration]\n- Nexus Timeline React attaches handlers through an `on` map keyed by Timeline event name. [graph-nexus-timeline-react-handling-events]\n- Entities run horizontally on the timeline and are shown when they have an associated event in the visible time range. [graph-nexus-timeline-js-entities]\n- Nexus Timeline scales display dates and times in US English format by default. [graph-nexus-timeline-js-scales]\n- The `export` instance method exports a static PNG image of the current timeline view. [graph-nexus-timeline-react-export]\n- Time series charts in Nexus Timeline are added through the timeSeriesCharts property of the Timeline data prop. [graph-nexus-timeline-react-time-series-charts]\n- Nexus Timeline displays scale dates and times in US English format by default. [graph-nexus-timeline-react-scales]\n- The Timeline React component exposes an `onReady` prop to provide the Timeline instance. [graph-nexus-timeline-react-instance-methods]\n- Nexus Timeline is a toolkit integrated into products, not a complete application, so accessibility should be considered at the end-product level. [graph-nexus-timeline-js-accessibility]\n- The Timeline export function exports a static PNG image of the current timeline view. [graph-nexus-timeline-js-export]\n- On every render, Graph Nexus compares the `data` and `options` prop references. [graph-nexus-timeline-react-state-management]\n- Nexus Timeline requires data to be transformed into JSON format before display. [graph-nexus-timeline-js-handling-data]\n- Nexus Timeline attaches event handlers with the timeline.on() function and detaches them with timeline.off(). [graph-nexus-timeline-js-handling-events]"
+    },
+    {
+      "id": "community:001",
+      "title": "Community 001: getting-started, dependencies-security, build-typescript",
+      "pages": [
+        "graph-nexus-installing-using-graph-nexus-with-plain-javascript",
+        "site",
+        "graph-nexus",
+        "graph-nexus-installing-installing-graph-nexus",
+        "graph-nexus-installing-using-graph-nexus-with-webpack",
+        "graph-nexus-installing-using-graph-nexus-with-rollup",
+        "graph-nexus-basics-chart-basics",
+        "graph-nexus-features-3d-view",
+        "graph-nexus-integrations-third-party-libraries",
+        "graph-nexus-installing-upgrading",
+        "graph-nexus-best-practices-resizing-components",
+        "graph-nexus-about-security",
+        "graph-nexus-best-practices-obfuscation-requirements",
+        "graph-nexus-installing-graph-nexus-and-typescript",
+        "graph-nexus-installing-importing-graph-nexus",
+        "graph-nexus-features-right-to-left-text"
+      ],
+      "facts": 24,
+      "text": "Community 001: getting-started, dependencies-security, build-typescript\n16 source pages.\n- Nexus 7.5.0-6286156683 is the download version linked for the plain JavaScript quick start. [graph-nexus-installing-using-graph-nexus-with-plain-javascript]\n- Graph Nexus has no runtime dependencies. [site]\n- Nexus is a JavaScript SDK for network visualization and timelines. [graph-nexus]\n- Nexus is distributed as a single npm package named `graph-nexus` with no runtime dependencies. [graph-nexus-installing-installing-graph-nexus]\n- The Webpack guide requires the latest version of Node.js. [graph-nexus-installing-using-graph-nexus-with-webpack]\n- The Rollup quick start requires the latest version of Node.js, checkable with node -v. [graph-nexus-installing-using-graph-nexus-with-rollup]\n- The Nexus chart is the container for items used to build a graph and visualise data. [graph-nexus-basics-chart-basics]\n- 3D view is enabled by setting the chart `view3d` option to true and running an organic layout. [graph-nexus-features-3d-view]\n- Nexus has no required third-party runtime dependencies. [graph-nexus-integrations-third-party-libraries]\n- Nexus releases use a major.minor version format similar to semantic versioning. [graph-nexus-installing-upgrading]\n- Nexus chart and time bar components adapt to fit the size of their parent element in the DOM. [graph-nexus-best-practices-resizing-components]\n- Nexus core library has no third-party dependencies. [graph-nexus-about-security]\n- Nexus source code must be obscured within your application to prevent third parties accessing or reusing it. [graph-nexus-best-practices-obfuscation-requirements]\n- Nexus supports TypeScript for intellisense, compile-time type checking and context-sensitive API documentation. [graph-nexus-installing-graph-nexus-and-typescript]\n- Graph Nexus supports ES6 modules and CommonJS/UMD modules by including two separate bundles. [graph-nexus-installing-importing-graph-nexus]\n- Nexus automatically applies RTL auto support in both WebGL and Canvas when it detects RTL characters. [graph-nexus-features-right-to-left-text]\n- The plain JavaScript quick start adds Nexus with npm add file:./graph-nexus-1.0.0.tgz. [graph-nexus-installing-using-graph-nexus-with-plain-javascript]\n- Graph Nexus ships TypeScript typings. [site]\n- Nexus documentation covers installation, the chart, time bar and timeline components, styling, layouts and graph analytics. [graph-nexus]\n- The `graph-nexus` package contains ES modules, a CommonJS build, a UMD bundle for script tags, TypeScript typings, React / Vue / Angular wrappers and bundled `assets/`. [graph-nexus-installing-installing-graph-nexus]\n- The Webpack guide installs webpack@^5, webpack-cli@^4, html-webpack-plugin@^5, webpack-dev-server@^4, and webpack-merge@^5 as dev dependencies. [graph-nexus-installing-using-graph-nexus-with-webpack]\n- The Rollup tutorial installs Rollup with npm add -D rollup@^2. [graph-nexus-installing-using-graph-nexus-with-rollup]\n- Nodes and links can have sub-items with additional information, such as labels, glyphs, halos, donuts, arrows and more. [graph-nexus-basics-chart-basics]\n- Nodes accept an optional `z` coordinate in world units; positive `z` is away from the viewer when the camera is level, and nodes without `z` sit at 0. [graph-nexus-features-3d-view]"
+    },
+    {
+      "id": "community:002",
+      "title": "Community 002: data-loading, combos, layouts",
+      "pages": [
+        "graph-nexus-api-signatures",
+        "graph-nexus-basics-combos",
+        "graph-nexus-basics-map-mode",
+        "graph-nexus-best-practices-asynchronous-javascript",
+        "graph-nexus-features-combos-concepts",
+        "graph-nexus-best-practices-troubleshooting",
+        "graph-nexus-features-aggregate-links",
+        "graph-nexus-about-performance",
+        "graph-nexus-basics-loading-data",
+        "graph-nexus-basics-layout-basics",
+        "graph-nexus-features-graph-engine",
+        "graph-nexus-about-accessibility",
+        "graph-nexus-best-practices-coding-and-testing-tips",
+        "graph-nexus-features-self-links",
+        "examples-aggregatedlinks"
+      ],
+      "facts": 24,
+      "text": "Community 002: data-loading, combos, layouts\n15 source pages.\n- The page documents every public method and property with its TypeScript signature from graph-nexus.d.ts, which ships in the package. [graph-nexus-api-signatures]\n- chart.combo().combine() combines existing nodes into a combo. [graph-nexus-basics-combos]\n- Map mode in Nexus requires Leaflet.js to be loaded into the page before the map is shown. [graph-nexus-basics-map-mode]\n- Nexus marks asynchronous functions in its API Reference page. [graph-nexus-best-practices-asynchronous-javascript]\n- The combos feature is available in Nexus 4.0 or later. [graph-nexus-features-combos-concepts]\n- GraphNexus.info() reports the Nexus version and whether WebGL or Canvas mode is in use. [graph-nexus-best-practices-troubleshooting]\n- Aggregate link functionality is currently in beta. [graph-nexus-features-aggregate-links]\n- Nexus has three rendering modes: Canvas, WebGL and automatic. [graph-nexus-about-performance]\n- Nexus accepts data only in JSON format, with a root object of type 'LinkChart' containing an items array. [graph-nexus-basics-loading-data]\n- Nexus layouts are selected by passing a layout name as the first argument to chart.layout(). [graph-nexus-basics-layout-basics]\n- GraphNexus.getGraphEngine() creates a Graph Engine instance. [graph-nexus-features-graph-engine]\n- Nexus does not support many accessibility requirements for non-visual representations described in WCAG 2.0 and Section 508 of the Rehabilitation Act of 1973. [graph-nexus-about-accessibility]\n- The Nexus developers advise that asynchronous JavaScript is a useful coding topic for Nexus users. [graph-nexus-best-practices-coding-and-testing-tips]\n- Self links are disabled by default, and Nexus discards them if they are loaded onto a chart. [graph-nexus-features-self-links]\n- The aggregateLinks chart option draws each group of links that share properties as one aggregate link. [examples-aggregatedlinks]\n- Methods that return a Promise also accept a trailing callback, for example chart.layout('organic', {}, () => {}). [graph-nexus-api-signatures]\n- Combos created with chart.combo().combine() are assigned ids prefixed with '_combo_' for nodes and '_combolink_' for links. [graph-nexus-basics-combos]\n- Nexus recommends the Leaflet version bundled in the ./map directory of the nexusgraph package. [graph-nexus-basics-map-mode]\n- Nexus uses async functions so long-running functions do not block other interactions. [graph-nexus-best-practices-asynchronous-javascript]\n- The underlying level approach ignores combos and considers only nodes and links that are not combos. [graph-nexus-features-combos-concepts]\n- Use GraphNexus.setSize to resize the Nexus component instead of setting its width or height via the DOM or jQuery. [graph-nexus-best-practices-troubleshooting]\n- To aggregate all links between pairs of nodes, set chart.options({ aggregateLinks: true }). [graph-nexus-features-aggregate-links]\n- The recommended rendering mode is the default 'auto' mode, which chooses the best available renderer for the browser. [graph-nexus-about-performance]\n- Nexus has no automatic data conversion tool, so data must be converted and parsed server-side or client-side. [graph-nexus-basics-loading-data]"
+    },
+    {
+      "id": "community:003",
+      "title": "Community 003: frameworks, events-interaction, getting-started",
+      "pages": [
+        "graph-nexus-api",
+        "graph-nexus-installing-using-graph-nexus-with-react",
+        "graph-nexus-installing-using-graph-nexus-with-angular",
+        "graph-nexus-installing-using-graph-nexus-with-vue",
+        "graph-nexus-integrations-angular-reference",
+        "graph-nexus-integrations-react-reference",
+        "graph-nexus-integrations-vue-reference",
+        "graph-nexus-timeline-js-graph-nexus-integration",
+        "graph-nexus-basics-events-basics",
+        "graph-nexus-basics-time-bar",
+        "graph-nexus-timeline-react-graph-nexus-integration",
+        "graph-nexus-features-node-and-combo-styling",
+        "graph-nexus-integrations-neo4j-tutorial",
+        "graph-nexus-about-deprecation-process"
+      ],
+      "facts": 24,
+      "text": "Community 003: frameworks, events-interaction, getting-started\n14 source pages.\n- GraphNexus is the entry point for creating components and global helpers. [graph-nexus-api]\n- Nexus ships React components importable from 'graph-nexus/react', including the Chart component. [graph-nexus-installing-using-graph-nexus-with-react]\n- The Nexus Angular quick start requires a current Node.js LTS, checked with node -v. [graph-nexus-installing-using-graph-nexus-with-angular]\n- A current Node.js LTS is required to use Nexus with Vue; check with `node -v`. [graph-nexus-installing-using-graph-nexus-with-vue]\n- GraphNexusChartComponent and GraphNexusTimeBarComponent are imported from 'graph-nexus/angular'. [graph-nexus-integrations-angular-reference]\n- Chart and TimeBar can be imported from 'graph-nexus/react', where Chart is the default export. [graph-nexus-integrations-react-reference]\n- GraphNexusChart and GraphNexusTimeBar are imported from 'graph-nexus/vue', whose default export is GraphNexusChart. [graph-nexus-integrations-vue-reference]\n- Nexus Timeline can be integrated with Nexus to show both timeline and graph visualizations of the same data. [graph-nexus-timeline-js-graph-nexus-integration]\n- Nexus chart.on() and timebar.on() attach event handler functions to chart and time bar events. [graph-nexus-basics-events-basics]\n- The Nexus time bar lets users quickly spot how connected data evolves over time. [graph-nexus-basics-time-bar]\n- Nexus Timeline can be integrated with Nexus to show both timeline and graph visualizations of your data. [graph-nexus-timeline-react-graph-nexus-integration]\n- Nexus nodes are drawn as circles with a default diameter of 56. [graph-nexus-features-node-and-combo-styling]\n- The Neo4j tutorial notes that its Neo4j demo source files are not shipped with Nexus. [graph-nexus-integrations-neo4j-tutorial]\n- Nexus API deprecations are rare and only happen in exceptional circumstances. [graph-nexus-about-deprecation-process]\n- The GraphNexus section lists 16 referenced symbols. [graph-nexus-api]\n- Using Nexus with React requires a current Node.js LTS, checked with node -v. [graph-nexus-installing-using-graph-nexus-with-react]\n- The Nexus Angular package is installed from a packed tarball named graph-nexus-1.0.0.tgz using npm install file:./graph-nexus-1.0.0.tgz. [graph-nexus-installing-using-graph-nexus-with-angular]\n- The Vue app is created with `npm create vue@latest my-app`, then `cd my-app` and `npm install`. [graph-nexus-installing-using-graph-nexus-with-vue]\n- The Angular components are standalone components for Angular 15 and later, which is an optional peer dependency of graph-nexus. [graph-nexus-integrations-angular-reference]\n- The graph-nexus/react Chart and TimeBar are function components built on hooks and require React 17 or later. [graph-nexus-integrations-react-reference]\n- Vue 3 is an optional peer dependency of graph-nexus. [graph-nexus-integrations-vue-reference]\n- There is no one standard way to integrate Nexus Timeline with a chart; it depends on the data model and desired interaction patterns. [graph-nexus-timeline-js-graph-nexus-integration]\n- Nexus chart.off() and timebar.off() detach event handler functions from chart and time bar events. [graph-nexus-basics-events-basics]\n- The time bar can display data as a histogram or as an area plot. [graph-nexus-basics-time-bar]"
+    },
+    {
+      "id": "community:004",
+      "title": "Community 004: examples, timeline-component, events-interaction",
+      "pages": [
+        "examples-centrality",
+        "examples",
+        "examples-view3d",
+        "examples-suppliernetwork",
+        "graph-nexus-features-graph-centrality",
+        "examples-chronograph",
+        "examples-shipmentlanes",
+        "examples-teammessages",
+        "examples-incidenttimeline",
+        "examples-paymentsinvestigation",
+        "examples-projecttimeline",
+        "examples-servicemap"
+      ],
+      "facts": 24,
+      "text": "Community 004: examples, timeline-component, events-interaction\n12 source pages.\n- Clicking an account in the Transaction network analysis example shows who it pays and who pays it, with direct transfers listed. [examples-centrality]\n- The examples page presents twelve apps built with Graph Nexus, each a complete app with its own data. [examples]\n- The 3D data centre example contains 57 devices from the internet edge down to the servers. [examples-view3d]\n- The Supplier network example includes Nexa Devices and 43 suppliers across four tiers and eight countries. [examples-suppliernetwork]\n- Degree centrality assigns scores to nodes based purely on the number of links each node holds. [graph-nexus-features-graph-centrality]\n- The example is titled 'Red River Imports, November transfers'. [examples-chronograph]\n- The Shipment lanes example covers a week of shipments between nine sites in three regions. [examples-shipmentlanes]\n- The Launch week messages example filters the chart by zooming the timeline. [examples-teammessages]\n- The Production week example covers 16 to 22 November. [examples-incidenttimeline]\n- Case 2026-031 is a structured deposits example. [examples-paymentsinvestigation]\n- The 'Website relaunch, June 2026' page is an example listed under the examples section with the slug examples-projecttimeline. [examples-projecttimeline]\n- The Checkout platform page is part of the examples section. [examples-servicemap]\n- The Transaction network analysis example can size accounts by Degree, Closeness, Betweenness, PageRank, or EigenCentrality. [examples-centrality]\n- The Supplier network example shows Nexa Devices and 43 suppliers across four tiers and eight countries. [examples]\n- Dragging in the 3D data centre example orbits the view. [examples-view3d]\n- In the Supplier network example, links run from supplier to buyer. [examples-suppliernetwork]\n- Nexus calculates degree centrality on a directed graph where links of any direction are included using direction:'any'. [graph-nexus-features-graph-centrality]\n- The example's slug is examples-chronograph. [examples-chronograph]\n- In Shipment lanes, each link represents one shipment. [examples-shipmentlanes]\n- The Launch week messages example supports clicking a person in either view. [examples-teammessages]\n- The Production week example includes Deploy, Incident and Maintenance event categories. [examples-incidenttimeline]\n- In Case 2026-031, zooming or panning the timeline filters the network. [examples-paymentsinvestigation]\n- In the example, bars represent tasks. [examples-projecttimeline]\n- The Checkout platform example has the slug examples-servicemap. [examples-servicemap]"
+    },
+    {
+      "id": "community:005",
+      "title": "Community 005: styling-fonts, rendering-performance, export",
+      "pages": [
+        "graph-nexus-features-pdf-export",
+        "graph-nexus-features-fonts-and-font-icons",
+        "graph-nexus-features-chart-export",
+        "graph-nexus-integrations-webgl",
+        "graph-nexus-best-practices-cross-origin-images-cors",
+        "graph-nexus-timeline-js-font-icons",
+        "graph-nexus-timeline-react-font-icons",
+        "graph-nexus-basics-architecture",
+        "examples-advancednodestyles",
+        "graph-nexus-best-practices-image-formats"
+      ],
+      "facts": 24,
+      "text": "Community 005: styling-fonts, rendering-performance, export\n10 source pages.\n- Nexus exports charts to PDF in vector quality with chart.export(). [graph-nexus-features-pdf-export]\n- Nexus uses 'sans-serif' as its default font family. [graph-nexus-features-fonts-and-font-icons]\n- The chart.export() function is currently in beta. [graph-nexus-features-chart-export]\n- GraphNexus.webGLSupport() checks whether a device meets the minimum requirements for WebGL. [graph-nexus-integrations-webgl]\n- Running Nexus pages from a file system instead of a web server prevents Nexus from running in WebGL mode due to CORS. [graph-nexus-best-practices-cross-origin-images-cors]\n- Nexus Timeline can display font icons on entities, events, glyphs and markers. [graph-nexus-timeline-js-font-icons]\n- Nexus Timeline allows you to display font icons on entities, events, glyphs, and markers. [graph-nexus-timeline-react-font-icons]\n- The core of the Nexus architecture is made of a Nexus component and a JavaScript controller. [graph-nexus-basics-architecture]\n- The Advanced node styles example draws profile cards, server racks, KPI tiles, payment cards, sensor readings, avatars and tags each as a single node. [examples-advancednodestyles]\n- Nexus supports PNG, JPG and SVG image formats as well as font icons on nodes and glyphs. [graph-nexus-best-practices-image-formats]\n- PDF export in Nexus requires no extra dependency, import or script tag because the PDF writer is built in. [graph-nexus-features-pdf-export]\n- The fontFamily chart option sets a custom default font family in Nexus. [graph-nexus-features-fonts-and-font-icons]\n- chart.export() supports PNG, JPEG and SVG image formats and PDF document format. [graph-nexus-features-chart-export]\n- Nexus 3.5 and later use WebGL by default, and hardware acceleration must be enabled in browser settings. [graph-nexus-integrations-webgl]\n- Images from different origins are blocked by the same-origin policy and will not appear on the chart, in chart.toDataURL() screenshots, or in chart.export() output. [graph-nexus-best-practices-cross-origin-images-cors]\n- Font icons on events are only displayed at zoom levels where individual events in the timeline are not drawn too closely to one another. [graph-nexus-timeline-js-font-icons]\n- Font icons on events are only displayed at zoom levels where the individual events in the timeline are not drawn too closely to one another. [graph-nexus-timeline-react-font-icons]\n- Nexus architecture is described as simple, secure and scalable. [graph-nexus-basics-architecture]\n- Selecting a node in the Advanced node styles example shows the style that draws it. [examples-advancednodestyles]\n- SVGs work in every browser Nexus supports. [graph-nexus-best-practices-image-formats]\n- chart.export() with type 'pdf' returns an object containing url, blob and warnings, where blob is a Blob of type application/pdf. [graph-nexus-features-pdf-export]\n- The ff property sets a font family for a Nexus node, link, label, or glyph. [graph-nexus-features-fonts-and-font-icons]\n- The extents option accepts 'view' for the current on-screen view or 'chart' for the whole chart. [graph-nexus-features-chart-export]\n- If WebGL is disabled, Nexus uses Canvas instead. [graph-nexus-integrations-webgl]"
+    },
+    {
+      "id": "community:006",
+      "title": "Community 006: time, timeline-component",
+      "pages": [
+        "graph-nexus-timeline-js-time-zones",
+        "graph-nexus-features-time-zones",
+        "graph-nexus-timeline-react-time-zones",
+        "graph-nexus-timeline-js-handling-time",
+        "graph-nexus-timeline-react-handling-time"
+      ],
+      "facts": 24,
+      "text": "Community 006: time, timeline-component\n5 source pages.\n- Nexus Timeline has no built-in functionality to manage time zones and displays dates exactly as they are passed in. [graph-nexus-timeline-js-time-zones]\n- Nexus displays the literal date and time defined in code without converting or standardising them. [graph-nexus-features-time-zones]\n- Nexus Timeline has no built-in functionality to manage time zones. [graph-nexus-timeline-react-time-zones]\n- Nexus Timeline requires each dataset's time values to be converted into a Date object or a millisecond number. [graph-nexus-timeline-js-handling-time]\n- Nexus Timeline requires time to be converted into a Date object or a millisecond number. [graph-nexus-timeline-react-handling-time]\n- JavaScript has no built-in functionality to manage multiple time zones but can map between UTC and the user's local time zone. [graph-nexus-timeline-js-time-zones]\n- The browser knows the operating system's current time zone and uses it to offer UTC conversions via methods such as Date.getUTCHours(). [graph-nexus-features-time-zones]\n- Nexus Timeline displays dates exactly as they are passed in. [graph-nexus-timeline-react-time-zones]\n- Nexus Timeline always returns dates as Date objects. [graph-nexus-timeline-js-handling-time]\n- The JavaScript Date constructor treats most input formats as local time; single dateStrings with a declared time zone and millisecond numbers use UTC. [graph-nexus-timeline-js-time-zones]\n- Most browsers do not allow changes to time zone rules, so UTC conversion may be incorrect. [graph-nexus-features-time-zones]\n- If timeNanoseconds is used, its value remains the same regardless of time zone. [graph-nexus-timeline-react-time-zones]\n- Standard JavaScript handles time down to millisecond resolution, which is one thousandth of a second. [graph-nexus-timeline-js-handling-time]\n- Standard JavaScript handles time down to millisecond resolution, one thousandth of a second. [graph-nexus-timeline-react-handling-time]\n- If you are using timeNanoseconds, the value remains the same regardless of the time zone. [graph-nexus-timeline-js-time-zones]\n- For UTC dates on server and browser, construct JavaScript dates using the times received from the server directly and use an item's dt property to pass the date to the time bar. [graph-nexus-features-time-zones]\n- Passing a JavaScript Date object created from an ISO date string with a declared time zone displays the date in the user's time zone. [graph-nexus-timeline-react-time-zones]\n- Nexus Timeline supports nanosecond resolution by accepting and returning an extra value in addition to standard date values. [graph-nexus-timeline-js-handling-time]\n- Nexus Timeline supports nanoseconds by accepting and returning an extra value in addition to standard date values. [graph-nexus-timeline-react-handling-time]\n- Nexus Timeline interprets numbers as time in milliseconds since January 1, 1970, 00:00:00 UTC and displays them in UTC. [graph-nexus-timeline-js-time-zones]\n- The time bar displays a dt date 'as seen', meaning in UTC. [graph-nexus-features-time-zones]\n- Passing a date string without a time zone to the JavaScript Date constructor assumes local time. [graph-nexus-timeline-react-time-zones]\n- Nexus Timeline data can assign nanoseconds through the `timeNanoseconds` property alongside the `time` property. [graph-nexus-timeline-js-handling-time]\n- timeNanoseconds is the Nexus Timeline property used alongside time for fractional seconds. [graph-nexus-timeline-react-handling-time]"
+    },
+    {
+      "id": "community:007",
+      "title": "Community 007: dependencies-security, build-typescript, getting-started",
+      "pages": [
+        "graph-nexus-timeline-js-architecture",
+        "graph-nexus-timeline-react-architecture"
+      ],
+      "facts": 16,
+      "text": "Community 007: dependencies-security, build-typescript, getting-started\n2 source pages.\n- Nexus Timeline has no native data transfers with remote servers or server-side dependencies. [graph-nexus-timeline-js-architecture]\n- Nexus Timeline is a low-risk, highly secure JavaScript library. [graph-nexus-timeline-react-architecture]\n- Nexus Timeline does not track user data or store persistent data in local storage. [graph-nexus-timeline-js-architecture]\n- Nexus Timeline runs entirely in the browser using standard JavaScript and requires no plug-ins or extensions. [graph-nexus-timeline-js-architecture]\n- Nexus Timeline does not track user data or persist data on local storage. [graph-nexus-timeline-react-architecture]\n- Nexus Timeline source modules are readable ES modules, while release bundles may be minified. [graph-nexus-timeline-js-architecture]\n- Nexus Timeline runs entirely in the browser using standard JavaScript and has no plug-in or extension requirements. [graph-nexus-timeline-react-architecture]\n- Nexus Timeline adds nothing to the global scope and does not pollute prototypes. [graph-nexus-timeline-js-architecture]\n- Graph Nexus is implemented in dependency-free JavaScript ES modules and bundled with esbuild. [graph-nexus-timeline-js-architecture]\n- The optional React wrapper requires React 17 or newer and is installed with npm install react graph-nexus. [graph-nexus-timeline-js-architecture]\n- Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts. [graph-nexus-timeline-js-architecture]\n- The optional Timeline wrapper supports React 17 or newer. [graph-nexus-timeline-react-architecture]\n- TypeScript types are available automatically from the graph-nexus package. [graph-nexus-timeline-js-architecture]\n- The optional Timeline React wrapper is installed with npm install react graph-nexus. [graph-nexus-timeline-react-architecture]\n- Graph Nexus tests its public APIs, rendering, and interactions before release. [graph-nexus-timeline-js-architecture]\n- Graph Nexus includes Timeline declarations in src/graph-nexus.d.ts, and types are available from graph-nexus. [graph-nexus-timeline-react-architecture]"
+    }
+  ],
+  "index_llm_calls": 0
+}

@@ -1,0 +1,63 @@
+{
+  "reviewer": "learner_confirmed",
+  "learner_confirmation": true,
+  "n": 5,
+  "agreements": 5,
+  "entries": [
+    {
+      "id": "q01",
+      "system": "flat",
+      "judge_score": 1.0,
+      "source_check_score": 1.0,
+      "agrees_with_judge": true,
+      "evidence": "WebGL:31: GraphNexus.webGLSupport() is the documented check.",
+      "learner_score": 1.0,
+      "learner_agrees_with_judge": true
+    },
+    {
+      "id": "q09",
+      "system": "flat",
+      "judge_score": 1.0,
+      "source_check_score": 1.0,
+      "agrees_with_judge": true,
+      "evidence": "Map Mode:147,160: close on entry, reopen on return, and no opening in map mode; the extra open-property statement is also supported at line 159.",
+      "learner_score": 1.0,
+      "learner_agrees_with_judge": true
+    },
+    {
+      "id": "q11",
+      "system": "graph",
+      "judge_score": 0.5,
+      "source_check_score": 0.5,
+      "agrees_with_judge": true,
+      "evidence": "PDF Export:20 contradicts Security:27 / Third-party Libraries:25. The answer picks the PDFKit side without flagging that conflict.",
+      "learner_score": 0.5,
+      "learner_agrees_with_judge": true
+    },
+    {
+      "id": "q18",
+      "system": "agentic",
+      "judge_score": 0.5,
+      "source_check_score": 0.5,
+      "agrees_with_judge": true,
+      "evidence": "Deprecation Process:27 supports future major release and at least six months notice; Upgrading:18 supplies the annual major-release cadence omitted by the answer.",
+      "learner_score": 0.5,
+      "learner_agrees_with_judge": true
+    },
+    {
+      "id": "q24",
+      "system": "flat",
+      "judge_score": 1.0,
+      "source_check_score": 1.0,
+      "agrees_with_judge": true,
+      "evidence": "Searched all 110 corpus pages for per-developer/per-seat license pricing; no commercial seat price is provided. Third-party MIT license notices are not SDK seat pricing.",
+      "learner_score": 1.0,
+      "learner_agrees_with_judge": true
+    }
+  ],
+  "preliminary_reviewer": "assistant_source_check",
+  "confirmed_by": "Trần Xuân Trường",
+  "confirmation_date": "2026-12-01",
+  "confirmation_source": "Explicit learner message confirming they reviewed and approved the five cases.",
+  "learner_agreements": 5
+}

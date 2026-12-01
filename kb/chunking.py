@@ -22,6 +22,8 @@ _FENCE = re.compile(r"^```")
 
 def fixed_chunks(page: dict, size: int = 1200, overlap: int = 200) -> list[dict]:
     """Naive baseline: cut the page body every `size` characters with `overlap`."""
+    if size <= 0 or overlap < 0 or overlap >= size:
+        raise ValueError("require size > 0 and 0 <= overlap < size")
     body = page["markdown"]
     out, start, i = [], 0, 0
     while start < len(body):
@@ -45,8 +47,61 @@ def heading_chunks(page: dict, max_chars: int = 2000) -> list[dict]:
         most ~max_chars, each piece keeping the same breadcrumb.
       * Chunk text = breadcrumb + "\\n\\n" + body. Use _chunk() to build the dict.
     """
-    # Part 2 — TODO: walk the lines, track the heading path, flush a chunk per section
-    raise NotImplementedError("TODO(Part 2): walk the lines, track the heading path, flush a chunk per section")
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+    chunks, path, lines = [], [], []
+    in_code = False
+
+    def flush():
+        breadcrumb = " > ".join([page["title"]] + [text for _, text in path])
+        # Blank lines inside a fenced block cannot be split points.
+        blocks, block, fenced = [], [], False
+        for line in lines:
+            if _FENCE.match(line):
+                fenced = not fenced
+            if not line.strip() and not fenced:
+                if block:
+                    blocks.append("\n".join(block).strip())
+                    block = []
+            else:
+                block.append(line)
+        if block:
+            blocks.append("\n".join(block).strip())
+        pieces = []
+        for block in blocks:
+            # A long code block is atomic; plain paragraphs can be split at word boundaries.
+            has_code = any(_FENCE.match(line) for line in block.splitlines())
+            while len(block) > max_chars and not has_code:
+                end = max(block.rfind(" ", 0, max_chars + 1), block.rfind("\n", 0, max_chars + 1))
+                end = end if end > 0 else max_chars
+                pieces.append(block[:end].strip())
+                block = block[end:].lstrip()
+            if block:
+                pieces.append(block)
+        body = ""
+        for block in pieces:
+            if body and len(body) + 2 + len(block) > max_chars:
+                chunks.append(_chunk(page, len(chunks), breadcrumb, breadcrumb + "\n\n" + body))
+                body = ""
+            body = body + "\n\n" + block if body else block
+        if body:
+            chunks.append(_chunk(page, len(chunks), breadcrumb, breadcrumb + "\n\n" + body))
+
+    for line in page["markdown"].splitlines():
+        if _FENCE.match(line):
+            in_code = not in_code
+        heading = _HEADING.match(line) if not in_code else None
+        if heading:
+            flush()
+            lines = []
+            level, text = len(heading[1]), heading[2].strip()
+            path = [(n, t) for n, t in path if n < level]
+            if level > 1:
+                path.append((level, text))
+        else:
+            lines.append(line)
+    flush()
+    return chunks
 
 
 def _chunk(page: dict, i: int, breadcrumb: str, text: str) -> dict:

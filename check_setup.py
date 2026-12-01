@@ -68,6 +68,15 @@ def main() -> None:
         tot &= kiem(f"LLM_PROVIDER={prov}", False, f"chọn một trong {sorted(PROVIDER_NEEDS)}")
     else:
         keys, mods = PROVIDER_NEEDS[prov]
+        if prov == "openai":
+            keys = []
+            tot &= kiem("API_KEY hoặc OPENAI_API_KEY đã đặt (không in giá trị)",
+                        bool(os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")),
+                        "điền key của dịch vụ trong .env")
+            if os.getenv("MODEL_NAME"):
+                tot &= kiem("API_BASE_URL hoặc OPENAI_BASE_URL đã đặt",
+                            bool(os.getenv("API_BASE_URL") or os.getenv("OPENAI_BASE_URL")),
+                            "điền endpoint OpenAI-compatible do dịch vụ cấp")
         kiem(f"LLM_PROVIDER={prov} · strong={config.MODEL_STRONG} · fast={config.MODEL_FAST}", True)
         for k in keys:
             tot &= kiem(f"biến {k} đã đặt (không in giá trị)", bool(os.getenv(k)), f"điền {k} trong .env")
