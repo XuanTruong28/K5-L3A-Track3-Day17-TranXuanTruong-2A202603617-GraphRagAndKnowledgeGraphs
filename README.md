@@ -298,7 +298,6 @@ Accuracy: closed_book 42%, flat 94%, agentic 96%, wiki 90%, graph/hybrid 82%.
 được ghi trong `out/manual_review.md`. Đơn giá Vilao/Chipu: **405 input / 1.620 output /
 162 cache-read VNĐ mỗi triệu token**; USD quy đổi theo 26.170 VNĐ/USD.
 Đã tính lại chi phí từ token đã lưu; giá cũ giữ ở `*_at_run`, điểm/đáp án không đổi.
-Tổng thực trả học viên xác nhận **0,30 USD**, ghi riêng với ước tính từng hệ.
 Xem [nguồn giá, tỷ giá và giới hạn](docs/PRICING.md), `out/pricing.json`.
 Chỉ lưu key trong `.env`, không gửi key qua chat hoặc commit vào Git.
 

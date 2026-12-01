@@ -63,7 +63,7 @@ def main():
         raise SystemExit("Need 150 completed benchmark rows without system errors")
     results = {s: [latest[s, q] for q in ids] for s in systems}
     evidence = {"model": config.MODEL_STRONG, "n_questions": len(ids), "systems": {},
-                "price_status": "published-rate estimates; source/FX/limits in out/pricing.json; total paid USD 0.30 is learner-reported"}
+                "price_status": "published-rate estimates; source/FX/limits in out/pricing.json"}
     for system, rows in results.items():
         typed = defaultdict(list)
         for row in rows:

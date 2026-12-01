@@ -20,7 +20,7 @@ def main():
               f"Index input/output tokens: {sum(c['usage']['input_tokens'] for c in index['communities'])} / {sum(c['usage']['output_tokens'] for c in index['communities'])}.", "",
               f"Additional provider attempts: {evaluation['api_attempts_this_run']} in this run (hard cap 32). Original budget unchanged. Published-price estimates: input 405, output 1620, cache read 162 VND/1M; input assumed uncached. See [pricing](PRICING.md).",
               "", f"Estimated index cost: {sum(c['usage'].get('cost_vnd', 0) for c in index['communities']):.6f} VND; "
-              f"two answer pipelines excluding judge: {sum(r.get('cost_vnd', 0) for r in rows):.6f} VND. Overall learner-reported paid total: USD 0.30 (all experiments, not this bonus alone).", ""]
+              f"two answer pipelines excluding judge: {sum(r.get('cost_vnd', 0) for r in rows):.6f} VND.", ""]
     for r in rows:
         lines += [f"## {r['id']}", "", f"Judge reason: {r['reason']}", "", r["answer"], ""]
     lines += ["## Interpretation", "", "The rubric asks for community summaries and measurement on aggregation questions; it does not require beating flat for this bonus. This experiment implements and measures that path. Two questions do not establish general superiority. Exact note quotes validate provenance but not semantic entailment; notes and judge can be wrong. Coach awards the final points.", "",

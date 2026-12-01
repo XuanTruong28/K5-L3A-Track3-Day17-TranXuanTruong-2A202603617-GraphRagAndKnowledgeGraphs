@@ -29,8 +29,7 @@ replaying it locally.
 `estimated_USD = estimated_VND / 26170`.
 System answer costs exclude the judge. Index costs are separate. Failed requests,
 early probes and unrecorded billable usage cannot be recovered from successful
-answer token counts. **The learner reports USD 0.30 paid for the overall run**;
-this is recorded separately and is not forced to match summed answer estimates.
+answer token counts. These estimates are not a reconciliation of actual billing.
 
 Prices were applied after the real run. Raw rows retain `price_at_run` and
 `cost_usd_at_run` (the former zero placeholders); updated `price`, `cost_vnd` and

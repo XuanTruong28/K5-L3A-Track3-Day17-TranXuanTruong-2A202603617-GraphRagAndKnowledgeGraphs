@@ -9,6 +9,5 @@
   "fx_basis": "Vietcombank USD sell rate; reporting conversion only, not gateway settlement rate",
   "fx_source": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
   "fx_timestamp": "2026-12-01 17:17:12 Asia/Saigon",
-  "user_reported_total_paid_usd": 0.3,
   "estimation_basis": "Post-hoc list-price estimate from saved successful-call token counts; all input priced as uncached because provider cache-hit token counts were not saved. System costs exclude judge, failed attempts and earlier probes; not an invoice reconciliation."
 }

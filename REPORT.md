@@ -113,7 +113,7 @@ Recall không giải thích hết accuracy: q11 graph recall 100% nhưng 0,5 đi
 | wiki | 133 | 219.884 / 320.062 | 2.726,5 | 607,55346 |
 | graph | 110 | 143.312 / 406.092 | 3.148,6 | 715,91040 |
 
-Giá [Vilao/Chipu](https://vilao.ai/model/chib/deepseek-v4.1-flash) ngày 01/12/2026: **405 input / 1.620 output / 162 cache-read VNĐ mỗi triệu token**. Cột USD ước tính hậu kỳ dùng **26.170 VNĐ/USD** ([Vietcombank](https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx)). Chưa lưu token cache-hit nên tính input thường; không gồm judge/retry/probe. **Tổng thực trả tôi xác nhận: 0,30 USD**, ghi riêng với ước tính. Giá 0 lúc chạy được giữ ở `*_at_run`; điểm/token không đổi. [Chi tiết](docs/PRICING.md).
+Giá [Vilao/Chipu](https://vilao.ai/model/chib/deepseek-v4.1-flash) ngày 01/12/2026: **405 input / 1.620 output / 162 cache-read VNĐ mỗi triệu token**. Cột USD ước tính hậu kỳ dùng **26.170 VNĐ/USD** ([Vietcombank](https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx)). Chưa lưu token cache-hit nên tính input thường; không gồm judge/retry/probe. Giá 0 lúc chạy được giữ ở `*_at_run`; điểm/token không đổi. [Chi tiết](docs/PRICING.md).
 
 Với D = cost_flat − cost_system > 0, N = ceil(cost_index/D). Wiki thêm **1.289,28 input + 22,72 output token/câu**; graph thêm **1.740,40 + 6,88**. Theo giá trên, D của wiki **−0,558964 VNĐ/câu**, graph **−0,716008**; index có chi phí dương nên **không có hòa vốn hữu hạn theo mô hình token không cache của lab**. Cache phía nhà cung cấp có thể đổi kết luận nếu đo riêng.
 

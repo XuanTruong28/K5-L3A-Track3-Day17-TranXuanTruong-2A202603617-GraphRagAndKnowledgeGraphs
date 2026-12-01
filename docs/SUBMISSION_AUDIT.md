@@ -28,7 +28,7 @@ The new global variant implements single-level LLM community reports and map-red
 - New tools, requirements-report.txt and this documentation make the extra verification reproducible.
 - out/REPORT.pdf: locally rendered copy for layout review, verified at three A4 pages.
 
-Provider prices are now verified from the exact Vilao/Chipu route: 405 input, 1620 output, 162 cache-read VND/1M. USD uses a documented 26170 VND/USD reporting conversion. Saved tokens have been repriced offline; original zero run-time values remain in *_at_run fields. Input is conservatively treated as uncached because cache-hit counts were not saved. The learner reports USD 0.30 paid overall, separately from per-system estimates. See PRICING.md. Wiki/graph have negative per-query token savings and no finite break-even under this uncached model.
+Provider prices are now verified from the exact Vilao/Chipu route: 405 input, 1620 output, 162 cache-read VND/1M. USD uses a documented 26170 VND/USD reporting conversion. Saved tokens have been repriced offline; original zero run-time values remain in *_at_run fields. Input is conservatively treated as uncached because cache-hit counts were not saved. See PRICING.md. Wiki/graph have negative per-query token savings and no finite break-even under this uncached model.
 
 ## Outstanding submission conditions
 

@@ -117,7 +117,7 @@ def main():
         expected_prices = tuple(prices["per_million_tokens"][k] / prices["vnd_per_usd"] for k in ("input", "output"))
         check("Provider prices", all(abs(actual - expected) < 1e-12 for pair in config.PRICE.values()
                                      for actual, expected in zip(pair, expected_prices)),
-              "405/1620/162 VND per 1M; documented USD conversion; cache-hit counts unavailable; learner-reported total USD 0.30")
+              "405/1620/162 VND per 1M; documented USD conversion; cache-hit counts unavailable")
     origin = git("config", "--get", "remote.origin.url").strip()
     name = urlsplit(origin).path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
     wanted = "K5-L3-Track3-DAY17-TranXuanTruong-2A202603617-AgentKnowledgeBase"

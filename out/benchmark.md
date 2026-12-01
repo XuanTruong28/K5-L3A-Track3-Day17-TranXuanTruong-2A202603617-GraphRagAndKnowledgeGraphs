@@ -19,8 +19,6 @@ Source: [chib/deepseek-v4.1-flash](https://vilao.ai/model/chib/deepseek-v4.1-fla
 
 Post-hoc list-price estimate from saved successful-call token counts; all input priced as uncached because provider cache-hit token counts were not saved. System costs exclude judge, failed attempts and earlier probes; not an invoice reconciliation.
 
-Learner-reported total paid for the overall run: USD 0.30. This total is separate from the successful-call estimates below; no equal allocation or forced reconciliation.
-
 | system | estimated VND / query | estimated USD / query |
 |---|---:|---:|
 | closed_book | 1.610653 | 0.00006155 |

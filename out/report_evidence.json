@@ -134,7 +134,7 @@
       ]
     }
   },
-  "price_status": "published-rate estimates; source/FX/limits in out/pricing.json; total paid USD 0.30 is learner-reported",
+  "price_status": "published-rate estimates; source/FX/limits in out/pricing.json",
   "paired_bootstrap_vs_flat": {
     "closed_book": {
       "difference": -0.52,

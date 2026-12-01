@@ -15,7 +15,7 @@ Index input/output tokens: 45538 / 63987.
 
 Additional provider attempts: 28 in this run (hard cap 32). Original budget unchanged. Published-price estimates: input 405, output 1620, cache read 162 VND/1M; input assumed uncached. See [pricing](PRICING.md).
 
-Estimated index cost: 122.101830 VND; two answer pipelines excluding judge: 18.022905 VND. Overall learner-reported paid total: USD 0.30 (all experiments, not this bonus alone).
+Estimated index cost: 122.101830 VND; two answer pipelines excluding judge: 18.022905 VND.
 
 ## q07
 

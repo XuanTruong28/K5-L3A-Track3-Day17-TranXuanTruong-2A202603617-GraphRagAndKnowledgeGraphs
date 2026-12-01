@@ -194,8 +194,6 @@ def report() -> str:
                   f"VND per 1M tokens: input 405; output 1620; cache read 162. "
                   f"USD conversion: {pricing['vnd_per_usd']} VND/USD ([Vietcombank]({pricing['fx_source']})).",
                   "", pricing['estimation_basis'], "",
-                  f"Learner-reported total paid for the overall run: USD {pricing['user_reported_total_paid_usd']:.2f}. "
-                  "This total is separate from the successful-call estimates below; no equal allocation or forced reconciliation.", "",
                   "| system | estimated VND / query | estimated USD / query |", "|---|---:|---:|"]
         for s in order:
             lines.append(f"| {s} | {_fmt(_mean(r.get('cost_vnd') for r in by_sys[s]), nd=6)} | {_fmt(_mean(r['cost_usd'] for r in by_sys[s]), nd=8)} |")
